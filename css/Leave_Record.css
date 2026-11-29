@@ -1,0 +1,112 @@
+:root{
+    --primary: #C85A32;
+    --brand-text: #BF5129;
+    --sand: #F2EDE5;
+    --muted: #68615A;
+    --bs-body-bg: #FBF9F6;
+    --bs-body-color: #1E1F20;
+    --bs-border-color: #E3D9CD;
+    --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --heading-font: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif
+}
+
+h1, h2, heading{
+    font-family: var(--heading-font);
+}
+
+.text-brand{
+    color: var(--brand-text) !important;
+}
+.text-soft{
+    color: var(--muted) !important;
+}
+
+.label{
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    color: var(--muted);
+}
+
+.pill{
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .35rem .75rem;
+}
+.pill-sand{
+    background: var(--sand);
+    color: #3F3934;
+}
+.pill-green{
+    background: #547A5F;
+    color: #fff;
+}
+
+.card-nest{
+    background: #fff;
+    border: 1px solid var(--bs-border-color);
+    border-radius: .75rem;
+    box-shadow: 0 10px 30px -8px rgba(15, 23, 42, .12);
+    overflow: hidden;
+}
+.banner{
+    background: var(--primary);
+    color: #10100F;
+}
+.notice{
+    background: #D49A2A;
+    border-radius: .75rem;
+    box-shadow: 0 10px 30px -8px rgba(15, 23, 42, .12)
+}
+
+.icon-box{
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sand);
+    color: #3F3934;
+    border-radius: .5rem;
+    font-size: 1.125rem;
+}
+
+.icon-box.round{
+    border: 2px solid #1E1F20;
+    background: none;
+    color: #1E1F20;
+    border-radius: 50%; 
+    font-size: 1.25rem;
+}
+.icon-box.big{
+    width: 2px;
+    height: 56px;
+    background: #fff;
+    color: var(--primary);
+    border-radius: .75rem;
+    font-size: 1.875rem;
+}
+
+.btn-nest, .btn-outline-nest { 
+    min-height: 44px;
+    font-weight: 600;
+    border-radius: 1rem;
+}
+.btn-nest{
+    background: var(--primary); 
+    color: #10100F; border: 0; 
+}
+.btn-nest:hover{ 
+    background: #b8502b; 
+    color: #10100F; 
+}
+.btn-outline-nest { 
+    background: #fff;
+    color: #1E1F20;
+    border: 1px solid var(--bs-border-color); 
+}
+
+@media (min-width: 768px) {
+    .detail + .detail { border-top: 0 !important; border-left: 1px solid var(--bs-border-color); }
+}
