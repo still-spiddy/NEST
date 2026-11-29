@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Record</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="Leave_Record.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white border-bottom">
+        <div class="container-xl px-4 px-lg-5 py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon-box fw-bold heading" style="border-radius:.75rem;">N</div>
+                <div>
+                    <div class="heading fw-bold fs-5 lh-sm">NEST</div>
+                    <small class="text-soft">Student workspace · Leave record</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-link text-brand fw-semibold text-decoration-none" data-uxm-link="Sign In &amp; Role Preview">Switch role</button>
+                <button class="btn btn-outline-nest d-flex align-items-center gap-2 px-3" data-uxm-link="Student Home Dashboard">
+                    <i class="bi bi-arrow-left fs-5"></i>Back to dashboard
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-xl px-4 px-lg-5 py-4 py-lg-5">
+        <div class="row g-4 g-lg-5">
+
+            <!-- Left Column -->
+            <section class="col-lg-7">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span class="badge rounded-pill pill pill-sand">LEAVE RECORD</span>
+                    <span class="badge rounded-pill pill pill-green"><i class="bi bi-check-circle me-1"></i>Approved by warden</span>
+                </div>
+
+                <h1 class="display-6 fw-bold mt-4">Home visit</h1>
+                <p class="text-soft lh-lg mt-3" style="max-width: 36rem;">
+                    Your time away from the hostel is approved and shared with the gate desk.
+                    Keep this record handy when you leave and return.
+                </p>
+
+                <!-- Leave card -->
+                <div class="card-nest mt-4">
+                    <div class="banner p-4 d-flex flex-column flex-sm-row justify-content-sm-between align-items-sm-center gap-4">
+                        <div>
+                            <div class="small fw-bold" style="letter-spacing:.1em;">OUT OF HOSTEL</div>
+                            <div class="heading fw-bold mt-2" style="font-size:1.875rem;">18 Oct – 21 Oct</div>
+                            <div class="small mt-2">Return expected by 8:00 PM on 21 Oct</div>
+                        </div>
+                        <div class="icon-box big"><i class="bi bi-calendar-check"></i></div>
+                    </div>
+
+                    <div class="row g-0">
+                        <div class="col-md-6 detail p-4">
+                            <div class="label">STUDENT</div>
+                            <div class="heading fw-bold fs-5 mt-2">Aarav Sharma</div>
+                            <div class="small text-soft mt-1">B-214 · Block B · 2nd floor</div>
+                        </div>
+                        <div class="col-md-6 detail p-4 border-top">
+                            <div class="label">APPROVED BY</div>
+                            <div class="heading fw-bold fs-5 mt-2">Dr. Anil Singh</div>
+                            <div class="small text-soft mt-1">Warden · Block B</div>
+                        </div>
+                    </div>
+
+                    <div class="border-top px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <span class="small text-soft d-flex align-items-center gap-2">
+                            <i class="bi bi-clock fs-5 text-brand"></i>Requested 16 Oct · 10:24 AM
+                        </span>
+                        <span class="small fw-semibold text-brand">Leave ID · NEST-LV-2841</span>
+                    </div>
+                </div>
+
+                <!-- Notice -->
+                <section class="notice p-4 mt-4 d-flex align-items-start gap-3" aria-label="Gate desk leave record notice">
+                    <div class="icon-box round"><i class="bi bi-info-lg"></i></div>
+                    <div class="pt-1">
+                        <h2 class="fs-5 fw-bold mb-2">Please inform the gate desk when leaving and returning.</h2>
+                        <p class="mb-0 lh-lg">Your leave record will be updated by the security team.</p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Right Column -->
+            <aside class="col-lg-5">
+                <div class="card-nest p-4">
+                    <div class="d-flex align-items-start justify-content-between gap-3">
+                        <div>
+                            <div class="label text-brand">LEAVE SUMMARY</div>
+                            <h2 class="fw-bold fs-4 mt-2 mb-0">Ready for your home visit</h2>
+                        </div>
+                        <i class="bi bi-house fs-3 text-brand"></i>
+                    </div>
+
+                    <div class="border-top mt-4 pt-4 d-grid gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-box"><i class="bi bi-geo-alt"></i></div>
+                            <div>
+                                <div class="label">DESTINATION</div>
+                                <div class="small fw-semibold mt-1">Lucknow · Family home</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-box"><i class="bi bi-telephone"></i></div>
+                            <div>
+                                <div class="label">EMERGENCY CONTACT</div>
+                                <div class="small fw-semibold mt-1">Rakesh Sharma · +91 80080 80080</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-top mt-4 pt-4">
+                        <button class="btn btn-nest w-100">Apply for another leave</button>
+                        <p class="text-center text-soft small mt-3 mb-0">
+                            For date changes, contact your Block B warden before departure.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+</body>
+</html>
