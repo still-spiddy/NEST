@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEST — IIIT Lucknow Hostel Management</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    :root {
+      --bg-page: #fbf8f3;
+      --bg-soft: #f6f2ec;
+      --text-main: #1f1c19;
+      --text-muted: #5c5752;
+      --accent: #c85828;
+      --accent-dark: #b24b1f;
+      --gold: #d89b28;
+      --border: #ebe5dd;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    
+    .site-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      max-width: 1020px;
+    }
+
+    .brand-title {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: #4a4540;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .accent-link {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .accent-link:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    
+    .main-wrapper {
+      max-width: 960px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(2.125rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      max-width: 720px;
+      color: var(--text-main);
+    }
+
+    .hero-desc {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.55;
+    }
+
+    /* CSS-Only Radio Toggle Pills for Modules */
+    .module-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .module-pill {
+      background-color: #f5eee6;
+      border: 1px solid #e7ddd1;
+      color: var(--accent);
+      padding: 0.5rem 1.125rem;
+      border-radius: 50rem;
+      font-size: 0.84375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .module-pill:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    #mod-allotment:checked ~ .modules-row label[for="mod-allotment"],
+    #mod-complaints:checked ~ .modules-row label[for="mod-complaints"],
+    #mod-leave:checked ~ .modules-row label[for="mod-leave"],
+    #mod-visitors:checked ~ .modules-row label[for="mod-visitors"],
+    #mod-mess:checked ~ .modules-row label[for="mod-mess"],
+    #mod-fees:checked ~ .modules-row label[for="mod-fees"],
+    #mod-notices:checked ~ .modules-row label[for="mod-notices"],
+    #mod-dashboards:checked ~ .modules-row label[for="mod-dashboards"] {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    
+    .module-preview-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84375rem;
+      color: #4f4a45;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .preview-msg {
+      display: none;
+    }
+
+    #mod-default:checked ~ .module-preview-box .msg-default,
+    #mod-allotment:checked ~ .module-preview-box .msg-allotment,
+    #mod-complaints:checked ~ .module-preview-box .msg-complaints,
+    #mod-leave:checked ~ .module-preview-box .msg-leave,
+    #mod-visitors:checked ~ .module-preview-box .msg-visitors,
+    #mod-mess:checked ~ .module-preview-box .msg-mess,
+    #mod-fees:checked ~ .module-preview-box .msg-fees,
+    #mod-notices:checked ~ .module-preview-box .msg-notices,
+    #mod-dashboards:checked ~ .module-preview-box .msg-dashboards {
+      display: inline;
+    }
+
+    
+    .banner-card {
+      background-color: var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(216, 155, 40, 0.18);
+    }
+
+    .banner-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .banner-card p {
+      font-size: 0.90625rem;
+      color: #2f281c;
+      font-weight: 500;
+    }
+
+    
+    .signin-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(28, 25, 23, 0.04);
+    }
+
+    .signin-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .signin-sub {
+      font-size: 0.90625rem;
+      color: var(--text-muted);
+      max-width: 310px;
+    }
+
+    
+    .role-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .role-btn {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: #3d3935;
+      padding: 0.5625rem 1rem;
+      border-radius: 10px;
+      font-size: 0.84375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .role-btn:hover {
+      background-color: #ede9e2;
+    }
+
+    #role-student:checked ~ .signin-card label[for="role-student"],
+    #role-warden:checked ~ .signin-card label[for="role-warden"],
+    #role-admin:checked ~ .signin-card label[for="role-admin"],
+    #role-security:checked ~ .signin-card label[for="role-security"],
+    #role-mess:checked ~ .signin-card label[for="role-mess"] {
+      background-color: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    
+    .role-info-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .role-info-title {
+      color: var(--accent);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .role-info-text {
+      font-size: 0.84375rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .role-detail {
+      display: none;
+    }
+
+    #role-student:checked ~ .signin-card .detail-student,
+    #role-warden:checked ~ .signin-card .detail-warden,
+    #role-admin:checked ~ .signin-card .detail-admin,
+    #role-security:checked ~ .signin-card .detail-security,
+    #role-mess:checked ~ .signin-card .detail-mess {
+      display: block;
+    }
+
+    
+    .custom-label {
+      font-size: 0.84375rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .custom-input {
+      padding: 0.8125rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-soft);
+      font-size: 0.875rem;
+      color: var(--text-main);
+    }
+
+    .custom-input::placeholder {
+      color: #a8a29e;
+    }
+
+    .custom-input:focus {
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: none;
+    }
+
+    .submit-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.875rem;
+      font-size: 0.90625rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .submit-btn:hover,
+    .submit-btn:focus {
+      background-color: var(--accent-dark);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header class="site-header py-3">
+    <div class="container nav-wrapper px-4 d-flex justify-content-between align-items-center">
+      <div>
+        <div class="brand-title">NEST</div>
+        <div class="brand-subtitle">IIIT LUCKNOW HOSTEL MANAGEMENT</div>
+      </div>
+      <a href="#" class="accent-link small fw-semibold">Back to home</a>
+    </div>
+  </header>
+
+  
+  <main class="container main-wrapper px-4 pt-5 pb-5 my-md-2">
+    <div class="eyebrow mb-3">NEST &bull; IIIT LUCKNOW HOSTEL MANAGEMENT</div>
+    <h1 class="hero-title mb-3">One login. Five views of the same hostel.</h1>
+    <p class="hero-desc mb-4 pb-2">
+      The shared operations layer for students, wardens, administrators, security and the mess committee.
+    </p>
+
+    
+    <input type="radio" name="module-select" id="mod-default" class="module-radio" checked>
+    <input type="radio" name="module-select" id="mod-allotment" class="module-radio">
+    <input type="radio" name="module-select" id="mod-complaints" class="module-radio">
+    <input type="radio" name="module-select" id="mod-leave" class="module-radio">
+    <input type="radio" name="module-select" id="mod-visitors" class="module-radio">
+    <input type="radio" name="module-select" id="mod-mess" class="module-radio">
+    <input type="radio" name="module-select" id="mod-fees" class="module-radio">
+    <input type="radio" name="module-select" id="mod-notices" class="module-radio">
+    <input type="radio" name="module-select" id="mod-dashboards" class="module-radio">
+
+    
+    <div class="modules-row d-flex flex-wrap gap-2 mb-3">
+      <label for="mod-allotment" class="module-pill">Allotment</label>
+      <label for="mod-complaints" class="module-pill">Complaints</label>
+      <label for="mod-leave" class="module-pill">Leave / outpass</label>
+      <label for="mod-visitors" class="module-pill">Visitors</label>
+      <label for="mod-mess" class="module-pill">Mess</label>
+      <label for="mod-fees" class="module-pill">Fees</label>
+      <label for="mod-notices" class="module-pill">Notices</label>
+      <label for="mod-dashboards" class="module-pill">Dashboards</label>
+    </div>
+
+    
+    <div class="module-preview-box px-3 py-3 d-flex align-items-center gap-2 mb-4">
+      <span class="status-dot ms-1"></span>
+      <span class="preview-msg msg-default">Select any module above to preview its workspace role in <strong>NEST</strong>.</span>
+      <span class="preview-msg msg-allotment">Allotment: View room assignments, hostel blocks, and roommate details in real time.</span>
+      <span class="preview-msg msg-complaints">Complaints: Log electrical, plumbing, or Wi-Fi issues and track resolution status.</span>
+      <span class="preview-msg msg-leave">Leave / outpass: Apply for digital gate passes with automated parent and warden approvals.</span>
+      <span class="preview-msg msg-visitors">Visitors: Pre-register guests and streamline campus gate entry verification.</span>
+      <span class="preview-msg msg-mess">Mess: Check daily menus, rate meals, and manage mess rebate requests.</span>
+      <span class="preview-msg msg-fees">Fees: Track hostel and mess fee receipts, dues, and payment history.</span>
+      <span class="preview-msg msg-notices">Notices: Receive official hostel circulars, maintenance alerts, and event updates.</span>
+      <span class="preview-msg msg-dashboards">Dashboards: Role-specific analytics and pending action queues at a glance.</span>
+    </div>
+
+    
+    <section class="banner-card p-4 p-md-5 py-md-4 mb-4">
+      <h2 class="mb-1">A calmer hostel day begins here.</h2>
+      <p class="mb-0">Role-aware tools, one source of truth, and a clear next action for everyone.</p>
+    </section>
+
+    
+    <input type="radio" name="role-select" id="role-student" class="role-radio" checked>
+    <input type="radio" name="role-select" id="role-warden" class="role-radio">
+    <input type="radio" name="role-select" id="role-admin" class="role-radio">
+    <input type="radio" name="role-select" id="role-security" class="role-radio">
+    <input type="radio" name="role-select" id="role-mess" class="role-radio">
+
+    
+    <section class="signin-card p-4 p-md-5">
+      <div class="row g-4 g-md-5 align-items-start">
+    
+        <div class="col-12 col-md-5">
+          <h3 class="signin-title mb-2">Sign in</h3>
+          <p class="signin-sub mb-4">Select your role to load your tailored view of the hostel.</p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <label for="role-student" class="role-btn">Student</label>
+            <label for="role-warden" class="role-btn">Warden</label>
+            <label for="role-admin" class="role-btn">Admin</label>
+            <label for="role-security" class="role-btn">Security</label>
+            <label for="role-mess" class="role-btn">Mess Committee</label>
+          </div>
+
+          <div class="role-info-box p-3 p-sm-4">
+            <div class="role-detail detail-student">
+              <div class="role-info-title mb-1">STUDENT VIEW</div>
+              <div class="role-info-text">
+                View room allotment, log maintenance requests, apply for gate outpasses, and check weekly mess menus.
+              </div>
+            </div>
+
+            <div class="role-detail detail-warden">
+              <div class="role-info-title mb-1">WARDEN VIEW</div>
+              <div class="role-info-text">
+                Approve student leave requests, monitor hostel occupancy, review escalated complaints, and post notices.
+              </div>
+            </div>
+
+            <div class="role-detail detail-admin">
+              <div class="role-info-title mb-1">ADMIN VIEW</div>
+              <div class="role-info-text">
+                Manage bulk room allotments, verify hostel fee records, configure system roles, and audit operations.
+              </div>
+            </div>
+
+            <div class="role-detail detail-security">
+              <div class="role-info-title mb-1">SECURITY VIEW</div>
+              <div class="role-info-text">
+                Verify QR outpasses at the main gate, log visitor entries, and track real-time campus check-ins.
+              </div>
+            </div>
+
+            <div class="role-detail detail-mess">
+              <div class="role-info-title mb-1">MESS COMMITTEE VIEW</div>
+              <div class="role-info-text">
+                Publish weekly mess menus, review daily meal feedback, and process student mess rebate claims.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-12 col-md-7">
+          <form action="#" method="post">
+            <div class="mb-3 pb-1">
+              <label for="emailInput" class="form-label custom-label mb-2">Institute Email / ID</label>
+              <input type="text" class="form-control custom-input" id="emailInput" placeholder="e.g., lci2025042@iiitl.ac.in" required />
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label for="passwordInput" class="form-label custom-label mb-0">Password</label>
+                <a href="#" class="accent-link small fw-semibold">Forgot password?</a>
+              </div>
+              <input type="password" class="form-control custom-input" id="passwordInput" placeholder="••••••••" required />
+            </div>
+
+            <button type="submit" class="btn submit-btn w-100">Sign in to NEST</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
