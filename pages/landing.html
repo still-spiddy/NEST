@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEST — IIIT Lucknow Hostel Management System</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <link rel="stylesheet" href="../css/landing.css" />
+</head>
+<body>
+
+  <header class="nest-navbar sticky-top">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand d-flex flex-column lh-1" href="landing.html">
+          <span class="brand-title">NEST</span>
+          <span class="brand-subtitle">IIIT LUCKNOW HOSTEL MANAGEMENT SYSTEM</span>
+        </a>
+
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#nestNav"
+          aria-controls="nestNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nestNav">
+          <ul class="navbar-nav mx-auto gap-lg-4 my-3 my-lg-0">
+            <li class="nav-item">
+              <a class="nav-link nest-nav-link" href="#daily-life">Daily life</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nest-nav-link" href="#in-one-place">In one place</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nest-nav-link" href="#by-role">By role</a>
+            </li>
+          </ul>
+
+          <div class="d-flex gap-2">
+
+            <a href="login.html" class="btn btn-nest-primary px-4 py-2">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-section py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <div class="eyebrow-pill d-inline-flex align-items-center gap-2 mb-4">
+            <span class="status-dot"></span>
+            <span>ONE CAMPUS, ONE CLEARER DAY</span>
+          </div>
+
+          <h1 class="hero-heading mb-4">Hostel life, in one place.</h1>
+
+          <p class="hero-lead mb-4">
+            NEST keeps rooms, requests, notices, meals, fees and the gate register
+            connected—so students know what is happening and hostel teams can act
+            without chasing messages.
+          </p>
+
+        
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+            
+            <a href="login.html" class="btn btn-nest-primary btn-lg px-4 py-3">
+              Sign in to NEST <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="#daily-life" class="btn btn-nest-outline btn-lg px-4 py-3">
+              Take a quick look
+            </a>
+          </div>
+
+         
+          <div class="d-flex flex-wrap align-items-center gap-4 hero-meta">
+            <span><i class="bi bi-check-circle me-1"></i> Built for IIIT Lucknow</span>
+            <span><i class="bi bi-check-circle me-1"></i> One login, clear handoffs</span>
+          </div>
+        </div>
+
+   
+        <div class="col-lg-6">
+          <div class="preview-outer-card p-3 p-md-4">
+            <div class="preview-inner-card p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="card-kicker text-uppercase">TODAY AT BLOCK B</span>
+                <span class="date-badge">18 OCT</span>
+              </div>
+
+              <h2 class="preview-title mb-4">A calmer check-in for everyone.</h2>
+
+           
+              <div class="row g-3 mb-4">
+                <div class="col-4">
+                  <div class="stat-box p-3">
+                    <div class="stat-value">92%</div>
+                    <div class="stat-label">beds filled</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box p-3">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">leave reviews</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box p-3">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">visitors inside</div>
+                  </div>
+                </div>
+              </div>
+
+              
+              <div class="d-flex flex-column gap-3">
+                <a href="login.html" class="feed-item d-flex align-items-center justify-content-between p-3 text-decoration-none">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="feed-icon feed-icon-amber">
+                      <i class="bi bi-fork-knife"></i>
+                    </div>
+                    <div>
+                      <div class="feed-title">Dinner menu is live</div>
+                      <div class="feed-sub">Paneer masala · dal tadka · 7:30 PM</div>
+                    </div>
+                  </div>
+                  <i class="bi bi-arrow-right feed-arrow"></i>
+                </a>
+
+                <a href="login.html" class="feed-item d-flex align-items-center justify-content-between p-3 text-decoration-none">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="feed-icon feed-icon-sand">
+                      <i class="bi bi-bell"></i>
+                    </div>
+                    <div>
+                      <div class="feed-title">Notice from Block B warden</div>
+                      <div class="feed-sub">Common room closes at 11:00 PM today</div>
+                    </div>
+                  </div>
+                  <i class="bi bi-arrow-right feed-arrow"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="daily-life" class="daily-life-section py-5">
+    <div class="container py-lg-4">
+      <div class="row g-5 align-items-start">
+     
+        <div class="col-lg-5">
+          <p class="section-kicker mb-2">LESS FOLLOW-UP. MORE CLARITY.</p>
+          <h2 class="section-heading mb-3">
+            The everyday details should not live in six different places.
+          </h2>
+          <p class="section-desc">
+            From a room change to a parent visiting campus, NEST gives every task a
+            home and makes the next step obvious.
+          </p>
+        </div>
+
+      
+        <div class="col-lg-7">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="number-card p-4 h-100">
+                <div class="card-num mb-3">01</div>
+                <h3 class="number-card-title mb-2">Rooms that add up</h3>
+                <p class="number-card-text mb-0">
+                  Run allocation rules, review exceptions and publish a room map without
+                  spreadsheet handoffs.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="number-card p-4 h-100">
+                <div class="card-num mb-3">02</div>
+                <h3 class="number-card-title mb-2">Requests with a trail</h3>
+                <p class="number-card-text mb-0">
+                  Leave, maintenance and student requests stay visible from submission
+                  to resolution.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="number-card number-card-highlight p-4 h-100">
+                <div class="card-num card-num-dark mb-3">03</div>
+                <h3 class="number-card-title mb-2">Meals people can plan for</h3>
+                <p class="number-card-text mb-0">
+                  Menus, ratings and headcounts help the mess team make each meal
+                  count.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="number-card p-4 h-100">
+                <div class="card-num mb-3">04</div>
+                <h3 class="number-card-title mb-2">A gate record that stays current</h3>
+                <p class="number-card-text mb-0">
+                  Capture visitor entry and exit details in a clean, searchable desk
+                  view.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="in-one-place" class="modules-section py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-end mb-5 g-3">
+        <div class="col-lg-7">
+          <p class="section-kicker mb-2">DESIGNED AROUND THE HOSTEL DAY</p>
+          <h2 class="section-heading mb-0">Everything the hostel runs on, together.</h2>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <p class="section-desc mb-0">
+            A focused toolkit for the work that needs a decision, a record or a
+            timely update.
+          </p>
+        </div>
+      </div>
+
+    
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card p-4 h-100">
+            <i class="bi bi-grid module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Room allotment</h3>
+            <p class="module-text mb-0">
+              Rules, allocation runs, exceptions and a lockable final map.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card p-4 h-100">
+            <i class="bi bi-chat-left module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Maintenance</h3>
+            <p class="module-text mb-0">
+              Raise an issue, assign it clearly and track the resolution.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card p-4 h-100">
+            <i class="bi bi-calendar4 module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Leave requests</h3>
+            <p class="module-text mb-0">
+              Request time away and receive a clear warden decision.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card p-4 h-100">
+            <i class="bi bi-clipboard-check module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Visitor log</h3>
+            <p class="module-text mb-0">
+              Digital entry, exit and host details at the gate.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card p-4 h-100">
+            <i class="bi bi-fork-knife module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Mess management</h3>
+            <p class="module-text mb-0">
+              Weekly menus, meal feedback and headcounts.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card p-4 h-100">
+            <i class="bi bi-credit-card module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Fees &amp; dues</h3>
+            <p class="module-text mb-0">
+              Payment status, receipts and due-date visibility.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card p-4 h-100">
+            <i class="bi bi-bell module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Notices</h3>
+            <p class="module-text mb-0">
+              Hostel and block updates where students can find them.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="module-card module-card-muted p-4 h-100">
+            <i class="bi bi-bar-chart-line module-icon mb-3 d-inline-block"></i>
+            <h3 class="module-title mb-2">Live overview</h3>
+            <p class="module-text mb-0">
+              The key numbers and pending work for every team.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="by-role" class="roles-cta-section py-5">
+    <div class="container py-lg-4">
+      <p class="roles-kicker mb-2">ONE SYSTEM, DIFFERENT STARTING POINTS</p>
+      <h2 class="roles-heading mb-4">Every role sees what they need next.</h2>
+
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3 mb-5">
+        <div class="col">
+          <div class="role-card p-4 h-100">
+            <h3 class="role-title mb-2">Students</h3>
+            <p class="role-text mb-0">
+              Room, requests, meals, dues and notices.
+            </p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="role-card p-4 h-100">
+            <h3 class="role-title mb-2">Wardens</h3>
+            <p class="role-text mb-0">
+              Approvals, block health and announcements.
+            </p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="role-card p-4 h-100">
+            <h3 class="role-title mb-2">Admins</h3>
+            <p class="role-text mb-0">
+              Allotment, fees and hostel reporting.
+            </p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="role-card p-4 h-100">
+            <h3 class="role-title mb-2">Mess committee</h3>
+            <p class="role-text mb-0">
+              Menus, feedback and headcounts.
+            </p>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="role-card p-4 h-100">
+            <h3 class="role-title mb-2">Security</h3>
+            <p class="role-text mb-0">
+              Visitor entries and exits.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="roles-divider my-5" />
+
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+        <div>
+          <h2 class="roles-heading mb-1">Ready when you are.</h2>
+          <p class="roles-subtext mb-0">One dependable system for every hostel day.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3">
+
+          <a href="signup.html" class="btn btn-nest-ghost-light btn-lg px-4 py-3">
+            Create account
+          </a>
+          <a href="login.html" class="btn btn-nest-white btn-lg px-4 py-3">
+            Sign in to NEST
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+</body>
+</html>

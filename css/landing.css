@@ -1,0 +1,428 @@
+:root {
+  --bg-cream: #fbf8f3;
+  --bg-white: #ffffff;
+  --surface-sand: #f4efe6;
+  --surface-sand-dark: #ebe3d5;
+  --accent-terracotta: #c4552d;
+  --accent-terracotta-hover: #a94420;
+  --accent-amber: #d4961a;
+  --accent-green: #2d7a47;
+  --text-dark: #181615;
+  --text-muted: #5c5752;
+  --border-subtle: #e7e0d6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.nest-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-terracotta);
+  letter-spacing: 0.02em;
+}
+
+.brand-subtitle {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+
+.nest-nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.nest-nav-link:hover {
+  color: var(--text-dark);
+}
+
+.btn-nest-primary {
+  background-color: var(--accent-terracotta);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--accent-terracotta);
+  transition: all 0.2s ease;
+}
+
+.btn-nest-primary:hover {
+  background-color: var(--accent-terracotta-hover);
+  border-color: var(--accent-terracotta-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-nest-outline {
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.btn-nest-outline:hover {
+  background-color: var(--surface-sand);
+  border-color: #d6cdc0;
+  color: var(--text-dark);
+}
+
+.btn-nest-white {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-nest-white:hover {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  transform: translateY(-1px);
+}
+
+.btn-nest-ghost-light {
+  background-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  transition: all 0.2s ease;
+}
+
+.btn-nest-ghost-light:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.hero-section {
+  background-color: var(--bg-cream);
+}
+
+.eyebrow-pill {
+  background-color: var(--surface-sand);
+  color: var(--accent-terracotta);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  display: inline-block;
+}
+
+.hero-heading {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-dark);
+}
+
+.hero-lead {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+.hero-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.preview-outer-card {
+  background-color: var(--surface-sand);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+}
+
+.preview-inner-card {
+  background-color: var(--bg-white);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(24, 22, 21, 0.04);
+}
+
+.card-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-terracotta);
+}
+
+.date-badge {
+  background-color: var(--surface-sand);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.preview-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.stat-box {
+  background-color: var(--bg-cream);
+  border-radius: 14px;
+}
+
+.stat-value {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.feed-item {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.feed-item:hover {
+  border-color: var(--accent-terracotta);
+  transform: translateX(2px);
+}
+
+.feed-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.feed-icon-amber {
+  background-color: var(--accent-amber);
+  color: var(--text-dark);
+}
+
+.feed-icon-sand {
+  background-color: var(--surface-sand);
+  color: var(--accent-terracotta);
+}
+
+.feed-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.feed-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.feed-arrow {
+  color: var(--text-muted);
+}
+
+.daily-life-section {
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-terracotta);
+  text-transform: uppercase;
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-dark);
+}
+
+.section-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.number-card {
+  background-color: var(--surface-sand);
+  border-radius: 18px;
+  transition: transform 0.2s ease;
+}
+
+.number-card:hover {
+  transform: translateY(-3px);
+}
+
+.number-card-highlight {
+  background-color: var(--accent-amber);
+}
+
+.card-num {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-terracotta);
+}
+
+.card-num-dark {
+  color: var(--text-dark);
+}
+
+.number-card-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.number-card-text {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.number-card-highlight .number-card-text {
+  color: #2b2310;
+}
+
+.modules-section {
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.module-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.module-card:hover {
+  border-color: #d3c7b8;
+  box-shadow: 0 8px 20px rgba(24, 22, 21, 0.04);
+}
+
+.module-card-muted {
+  background-color: var(--surface-sand);
+  border-color: transparent;
+}
+
+.module-icon {
+  font-size: 1.35rem;
+  color: var(--accent-terracotta);
+}
+
+.module-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.module-text {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.roles-cta-section {
+  background-color: var(--accent-terracotta);
+  color: #ffffff;
+}
+
+.roles-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(24, 22, 21, 0.8);
+  text-transform: uppercase;
+}
+
+.roles-heading {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-dark);
+}
+
+.roles-subtext {
+  font-size: 1rem;
+  color: rgba(24, 22, 21, 0.85);
+}
+
+.role-card {
+  background-color: var(--bg-white);
+  border-radius: 16px;
+  color: var(--text-dark);
+  transition: transform 0.2s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-3px);
+}
+
+.role-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.role-text {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.roles-divider {
+  border-color: rgba(24, 22, 21, 0.22);
+  opacity: 1;
+}
