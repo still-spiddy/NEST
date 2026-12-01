@@ -26,7 +26,7 @@
           <a href="#quick-notice" class="link">Post notice</a>
         </nav>
       </div>
-      <a href="#" class="btn btn-gray-line">Login / Switch role</a>
+      <a href="#" id="logoutBtn" class="btn btn-gray-line">Sign out / Switch role</a>
     </div>
   </header>
 
@@ -149,5 +149,13 @@
 
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../script/supabase.js"></script>
+  <script src="../script/auth.js"></script>
+  <script>
+    protectDashboard("Warden", {
+      logoutSelector: "#logoutBtn",
+    });
+  </script>
 </body>
 </html>
