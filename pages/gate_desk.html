@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEST Main Gate Desk</title>
+  <!-- Linking external CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo-box">N</div>
+      <div>
+        <h1 class="brand-title">NEST</h1>
+        <p class="brand-subtitle">IIIT LUCKNOW MAIN GATE DESK</p>
+      </div>
+    </div>
+    <button class="btn-outline">Login / Switch role</button>
+  </header>
+
+  <!-- Main Page Container -->
+  <main class="container">
+    <!-- Hero Heading -->
+    <section class="hero">
+      <p class="tag">SECURITY CONSOLE EVENING SHIFT</p>
+      <h2>Keep the gate moving, keep the record clear.</h2>
+      <p class="subtitle">A focused desk for logging visitors, seeing who is inside, and handing a clean record to the next shift.</p>
+    </section>
+
+    <!-- Walk-in Entry Form Card -->
+    <section class="card">
+      <p class="tag">WALK-IN ENTRY</p>
+      <h3>Add a visitor</h3>
+      <p class="card-desc">Check the details once, then log entry before access is granted.</p>
+
+      <form action="#">
+        <div class="form-group">
+          <label for="visitor-name">Visitor name</label>
+          <input type="text" id="visitor-name" placeholder="e.g. Sanjay Sharma">
+        </div>
+
+        <div class="form-group">
+          <label for="visiting-student">Visiting student</label>
+          <input type="text" id="visiting-student" placeholder="Name or roll number">
+        </div>
+
+        <!-- Two-column row for Relation and Phone -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="relation">Relation</label>
+            <select id="relation">
+              <option>Parent / guardian</option>
+              <option>Sibling</option>
+              <option>Friend</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="10-digit number">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Log entry &rarr;</button>
+      </form>
+
+      <div class="desk-note">
+        <strong>DESK NOTE:</strong> Ask every visitor to carry a photo ID. Record exit before the 8:00 PM handover.
+      </div>
+    </section>
+
+    <!-- Live Snapshot Card -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <p class="tag">LIVE SNAPSHOT</p>
+          <h3>A clear desk, even at rush hour.</h3>
+        </div>
+        <button class="btn-outline">View today's register</button>
+      </div>
+
+      <!-- 3 Stats Boxes -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-number">3</span>
+          <span class="stat-label">visitors inside</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">18</span>
+          <span class="stat-label">entries today</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">2</span>
+          <span class="stat-label">expected exits</span>
+        </div>
+      </div>
+
+      <!-- Active Visitors Table -->
+      <h4>Inside the hostel 3</h4>
+      <table class="visitor-table">
+        <thead>
+          <tr>
+            <th>VISITOR</th>
+            <th>VISITING</th>
+            <th>PHONE</th>
+            <th>RELATION</th>
+            <th>IN</th>
+            <th>OUT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ishita Rao</strong></td>
+            <td>Meera Rao B-102</td>
+            <td>98765 41230</td>
+            <td>Mother</td>
+            <td>16:10</td>
+            <td><button class="btn-small">Mark exit</button></td>
+          </tr>
+          <tr>
+            <td><strong>Vikram Mehta</strong></td>
+            <td>Kabir Mehta B-209</td>
+            <td>98112 78451</td>
+            <td>Father</td>
+            <td>16:35</td>
+            <td><button class="btn-small">Mark exit</button></td>
+          </tr>
+          <tr>
+            <td><strong>Priya Kulkarni</strong></td>
+            <td>Neha Kulkarni B-315</td>
+            <td>99880 31567</td>
+            <td>Guardian</td>
+            <td>17:05</td>
+            <td><button class="btn-small">Mark exit</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Footer Handover Bar -->
+      <div class="handover-bar">
+        <p><strong>Shift handover is ready when you are.</strong><br>
+        <span class="small-text">3 visitors still inside no unlogged entries</span></p>
+        <button class="btn-outline">Review handover</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
