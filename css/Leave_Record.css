@@ -14,6 +14,14 @@ h1, h2, .heading{
     font-family: var(--heading-font);
 }
 
+.logo-text{
+    font-family: var(--heading-font);
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--brand-text);
+}
+
 .text-brand{
     color: var(--brand-text) !important;
 }
