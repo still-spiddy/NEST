@@ -68,48 +68,77 @@
 
     <div class="dash-grid">
 
-      <section id="leave-requests" class="panel lift">
-        <div class="d-flex justify-content-between align-items-center">
-          <div>
-            <p class="label brand-text">LEAVE REQUESTS</p>
-            <h2 class="section-title">Requests to review</h2>
+      <div class="d-grid gap-4">
+        <section id="leave-requests" class="panel lift">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <p class="label brand-text">LEAVE REQUESTS</p>
+              <h2 class="section-title">Requests to review</h2>
+            </div>
+            <a href="#leave-requests" id="leaveViewAllLink" class="link brand-text text-sm fw-semibold">View all 3</a>
           </div>
-          <a href="#leave-requests" class="link brand-text text-sm fw-semibold">View all 4</a>
-        </div>
 
-        <ul id="wardenLeaveList" class="request-list">
-          <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <ul id="wardenLeaveList" class="request-list">
+            <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <p class="fw-semibold">Ishita Rao · B-102</p>
+                <p class="request-meta">22 Oct-24 Oct · Family function</p>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-green js-demo-review">Approve</button>
+                <button type="button" class="btn btn-sm btn-red-line js-demo-review">Reject</button>
+              </div>
+            </li>
+            <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <p class="fw-semibold">Kabir Mehta · B-209</p>
+                <p class="request-meta">19 Oct-20 Oct · Medical appointment</p>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-green js-demo-review">Approve</button>
+                <button type="button" class="btn btn-sm btn-red-line js-demo-review">Reject</button>
+              </div>
+            </li>
+            <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <p class="fw-semibold">Neha Kulkarni · B-315</p>
+                <p class="request-meta">25 Oct-28 Oct · Home visit</p>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-green js-demo-review">Approve</button>
+                <button type="button" class="btn btn-sm btn-red-line js-demo-review">Reject</button>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="recent-complaints" class="panel lift">
+          <div class="d-flex justify-content-between align-items-center">
             <div>
-              <p class="fw-semibold">Ishita Rao · B-102</p>
-              <p class="request-meta">22 Oct-24 Oct · Family function</p>
+              <p class="label brand-text">ACTIVE COMPLAINTS</p>
+              <h2 class="section-title">Block B queue</h2>
             </div>
-            <div class="d-flex gap-2">
-              <button class="btn btn-sm btn-green">Approve</button>
-              <button class="btn btn-sm btn-red-line">Reject</button>
-            </div>
-          </li>
-          <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-              <p class="fw-semibold">Kabir Mehta · B-209</p>
-              <p class="request-meta">19 Oct-20 Oct · Medical appointment</p>
-            </div>
-            <div class="d-flex gap-2">
-              <button class="btn btn-sm btn-green">Approve</button>
-              <button class="btn btn-sm btn-red-line">Reject</button>
-            </div>
-          </li>
-          <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-              <p class="fw-semibold">Neha Kulkarni · B-315</p>
-              <p class="request-meta">25 Oct-28 Oct · Home visit</p>
-            </div>
-            <div class="d-flex gap-2">
-              <button class="btn btn-sm btn-green">Approve</button>
-              <button class="btn btn-sm btn-red-line">Reject</button>
-            </div>
-          </li>
-        </ul>
-      </section>
+            <span id="recentCmpBadge" class="text-sm fw-semibold gray-text">3 open</span>
+          </div>
+
+          <ul id="wardenComplaintList" class="request-list">
+            <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <p class="fw-semibold">Wi-Fi drops in B-wing</p>
+                <p class="request-meta">Wi-Fi · B-214 · Assigned to Campus Network Team</p>
+              </div>
+              <span class="label brand-text">IN PROGRESS</span>
+            </li>
+            <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <p class="fw-semibold">Tube light flickering</p>
+                <p class="request-meta">Electrical · B-214 · Not yet assigned</p>
+              </div>
+              <span class="label red-text">OPEN</span>
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <aside id="complaints" class="aside">
         <p class="label brand-text">COMPLAINT QUEUE</p>
@@ -178,6 +207,81 @@
       let currentWarden = null;
       let unassignedComplaints = [];
 
+      function updateLeaveCounters() {
+        const list = document.getElementById("wardenLeaveList");
+        const count = list ? list.querySelectorAll("li[data-leave-item]").length : 0;
+        const statEl = document.getElementById("statPendingLeaves");
+        const viewAllEl = document.getElementById("leaveViewAllLink");
+        if (statEl) statEl.textContent = String(count);
+        if (viewAllEl) viewAllEl.textContent = count > 0 ? `View all ${count}` : "All caught up";
+        if (list && count === 0) {
+          const empty = document.createElement("li");
+          empty.className = "request";
+          const title = document.createElement("p");
+          title.className = "fw-semibold";
+          title.textContent = "No pending leave requests";
+          const meta = document.createElement("p");
+          meta.className = "request-meta";
+          meta.textContent = "All student leave requests for this block have been reviewed.";
+          empty.append(title, meta);
+          list.replaceChildren(empty);
+        }
+      }
+
+      document.getElementById("wardenLeaveList")?.addEventListener("click", (e) => {
+        const demoBtn = e.target.closest(".js-demo-review");
+        if (!demoBtn) return;
+        const li = demoBtn.closest("li");
+        if (li) {
+          li.setAttribute("data-leave-item", "removed");
+          li.remove();
+          document.querySelectorAll("#wardenLeaveList li").forEach((item) => {
+            if (item.querySelector(".js-demo-review")) item.setAttribute("data-leave-item", "1");
+          });
+          updateLeaveCounters();
+        }
+      });
+
+      function renderActiveComplaints(active) {
+        const cmpList = document.getElementById("wardenComplaintList");
+        const cmpBadge = document.getElementById("recentCmpBadge");
+        if (!cmpList) return;
+        if (cmpBadge) cmpBadge.textContent = `${active.length} active`;
+        cmpList.replaceChildren();
+        if (active.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "request";
+          const p1 = document.createElement("p");
+          p1.className = "fw-semibold";
+          p1.textContent = "No active complaints";
+          const p2 = document.createElement("p");
+          p2.className = "request-meta";
+          p2.textContent = "All reported block issues have been resolved.";
+          empty.append(p1, p2);
+          cmpList.appendChild(empty);
+          return;
+        }
+        active.slice(0, 4).forEach((c) => {
+          const li = document.createElement("li");
+          li.className = "request d-flex flex-wrap justify-content-between align-items-center gap-3";
+          const info = document.createElement("div");
+          const p1 = document.createElement("p");
+          p1.className = "fw-semibold";
+          p1.textContent = c.title;
+          const p2 = document.createElement("p");
+          p2.className = "request-meta";
+          p2.textContent = `${c.category} · ${c.location} · ${c.assigned_team_label || "Not yet assigned"}`;
+          info.append(p1, p2);
+
+          const status = document.createElement("span");
+          status.className = c.status === "in_progress" ? "label brand-text" : "label red-text";
+          status.textContent = c.status.replace("_", " ").toUpperCase();
+
+          li.append(info, status);
+          cmpList.appendChild(li);
+        });
+      }
+
       document.getElementById("openNoticeComposerBtn")?.addEventListener("click", () => {
         document.getElementById("noticeComposerForm")?.classList.toggle("d-none");
       });
@@ -211,8 +315,16 @@
         const nextCmp = unassignedComplaints.shift();
         const { error } = await nestDB.assignComplaint(nextCmp.id, teamLabel);
         if (error) {
+          unassignedComplaints.unshift(nextCmp);
           alert(error.message);
           return;
+        }
+        nextCmp.status = "in_progress";
+        nextCmp.assigned_team_label = teamLabel;
+        document.getElementById("statUnassignedCmp").textContent = `${unassignedComplaints.length} not yet assigned to staff`;
+        const { data: refreshed } = await nestDB.getBlockComplaints(currentWarden?.assigned_block || "Block B");
+        if (Array.isArray(refreshed)) {
+          renderActiveComplaints(refreshed.filter((c) => c.status !== "resolved"));
         }
         alert(`Assigned "${nextCmp.title}" to ${teamLabel}.`);
       });
@@ -254,18 +366,17 @@
             document.getElementById("catCountPlumbing").textContent = String(counts.Plumbing);
             document.getElementById("catBarPlumbing").style.width = `${(counts.Plumbing / maxCat) * 100}%`;
             document.getElementById("catCountOther").textContent = String(counts.Other);
+
+            renderActiveComplaints(active);
           }
 
           if (Array.isArray(leaves)) {
-            document.getElementById("statPendingLeaves").textContent = String(leaves.length);
-          }
-
-          if (Array.isArray(leaves) && leaves.length > 0) {
             const list = document.getElementById("wardenLeaveList");
             list.replaceChildren();
             leaves.forEach((lv) => {
               const li = document.createElement("li");
               li.className = "request d-flex flex-wrap justify-content-between align-items-center gap-3";
+              li.setAttribute("data-leave-item", "1");
               const info = document.createElement("div");
               const p1 = document.createElement("p");
               p1.className = "fw-semibold";
@@ -283,7 +394,10 @@
               approveBtn.textContent = "Approve";
               approveBtn.addEventListener("click", async () => {
                 const { error } = await nestDB.reviewLeave(lv.id, "approved", profile.id);
-                if (!error) li.remove();
+                if (!error) {
+                  li.remove();
+                  updateLeaveCounters();
+                }
               });
 
               const rejectBtn = document.createElement("button");
@@ -292,13 +406,17 @@
               rejectBtn.textContent = "Reject";
               rejectBtn.addEventListener("click", async () => {
                 const { error } = await nestDB.reviewLeave(lv.id, "rejected", profile.id);
-                if (!error) li.remove();
+                if (!error) {
+                  li.remove();
+                  updateLeaveCounters();
+                }
               });
 
               actions.append(approveBtn, rejectBtn);
               li.append(info, actions);
               list.appendChild(li);
             });
+            updateLeaveCounters();
           }
         },
       });
