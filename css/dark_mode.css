@@ -1,0 +1,318 @@
+:root {
+  --dm-bg: #141210;
+  --dm-surface: #1e1b18;
+  --dm-elevated: #282420;
+  --dm-border: #36302a;
+  --dm-text: #f4efe8;
+  --dm-muted: #ada499;
+  --dm-accent: #e07148;
+  --dm-accent-hover: #eb825b;
+}
+
+body,
+header,
+.card,
+.nest-card,
+.card-nest,
+.panel,
+.signin-card,
+.grid-panel,
+.room-card,
+.module-card,
+.feed-item {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid #dfd7cc;
+  background-color: #f6f2ec;
+  color: #1e1f20;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: #ebe3d5;
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.theme-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .theme-toggle-btn {
+  background-color: var(--dm-elevated);
+  border-color: var(--dm-border);
+  color: var(--dm-text);
+}
+
+html[data-theme="dark"] .theme-toggle-btn:hover {
+  background-color: #342e28;
+  border-color: var(--dm-accent);
+}
+
+html[data-theme="dark"] {
+  --bg-cream: var(--dm-bg);
+  --bg-page: var(--dm-bg);
+  --bg: var(--dm-bg);
+  --bs-body-bg: var(--dm-bg);
+  --bg-white: var(--dm-surface);
+  --bg-surface: var(--dm-surface);
+  --surface-sand: var(--dm-elevated);
+  --surface-sand-dark: #322c26;
+  --bg-soft: var(--dm-elevated);
+  --bg-beige: var(--dm-elevated);
+  --bg-selected: #332722;
+  --sand: var(--dm-elevated);
+  --row: var(--dm-elevated);
+  --text-dark: var(--dm-text);
+  --text-main: var(--dm-text);
+  --text: var(--dm-text);
+  --bs-body-color: var(--dm-text);
+  --text-sub: #d2c9be;
+  --text-muted: var(--dm-muted);
+  --bs-secondary-color: var(--dm-muted);
+  --muted: var(--dm-muted);
+  --gray: var(--dm-muted);
+  --on-sand: #e5ddd2;
+  --border-subtle: var(--dm-border);
+  --border: var(--dm-border);
+  --line: var(--dm-border);
+  --input: var(--dm-border);
+  --border-panel: var(--dm-border);
+  --border-control: var(--dm-border);
+  --border-vacant: #473f37;
+  --bs-border-color: var(--dm-border);
+  --brand-text: var(--dm-accent);
+  --accent-text: var(--dm-accent);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--dm-bg) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] header.navbar,
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .daily-life-section,
+html[data-theme="dark"] .modules-section {
+  background-color: var(--dm-surface) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .nest-navbar {
+  background-color: rgba(30, 27, 24, 0.94) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .hero-section {
+  background-color: var(--dm-bg) !important;
+}
+
+html[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1) brightness(1.4);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .nest-card,
+html[data-theme="dark"] .card-nest,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .signin-card,
+html[data-theme="dark"] .grid-panel,
+html[data-theme="dark"] .preview-inner-card,
+html[data-theme="dark"] .module-card,
+html[data-theme="dark"] .role-card,
+html[data-theme="dark"] .feed-item,
+html[data-theme="dark"] .room-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu {
+  background-color: var(--dm-surface) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .card-warm,
+html[data-theme="dark"] .bg-soft,
+html[data-theme="dark"] .preview-outer-card,
+html[data-theme="dark"] .number-card:not(.number-card-highlight),
+html[data-theme="dark"] .module-card-muted,
+html[data-theme="dark"] .checks-card,
+html[data-theme="dark"] .request,
+html[data-theme="dark"] .aside,
+html[data-theme="dark"] .stat-box,
+html[data-theme="dark"] .rating-box,
+html[data-theme="dark"] .filter-tabs,
+html[data-theme="dark"] .module-preview-box,
+html[data-theme="dark"] .role-info-box,
+html[data-theme="dark"] .desk-note,
+html[data-theme="dark"] .room-card--vacant,
+html[data-theme="dark"] .icon-box:not(.big):not(.icon-box-lg),
+html[data-theme="dark"] .pill-sand,
+html[data-theme="dark"] .date-badge,
+html[data-theme="dark"] .eyebrow-pill,
+html[data-theme="dark"] .room-count-pill {
+  background-color: var(--dm-elevated) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .filter-tabs .nav-link,
+html[data-theme="dark"] .filter-tab {
+  color: var(--dm-muted) !important;
+}
+
+html[data-theme="dark"] .filter-tabs .nav-link.active,
+html[data-theme="dark"] .filter-tab.active {
+  background-color: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .star-btn {
+  background-color: var(--dm-surface) !important;
+}
+
+html[data-theme="dark"] .pill-progress {
+  background-color: rgba(224, 113, 72, 0.2) !important;
+  color: #f39a78 !important;
+}
+
+html[data-theme="dark"] .module-pill,
+html[data-theme="dark"] .role-btn {
+  background-color: var(--dm-elevated);
+  border-color: var(--dm-border);
+  color: var(--dm-text);
+}
+
+html[data-theme="dark"] .role-btn:hover {
+  background-color: #342e28;
+}
+
+html[data-theme="dark"] .btn-outline-nest,
+html[data-theme="dark"] .btn-nest-outline,
+html[data-theme="dark"] .btn--outline,
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .btn-small,
+html[data-theme="dark"] .btn-gray-line,
+html[data-theme="dark"] .pill:not(.pill--active):not(.pill-progress):not(.pill-open):not(.pill-resolved):not(.pill-green):not(.pill-sand) {
+  background-color: var(--dm-elevated) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .btn-outline-nest:hover,
+html[data-theme="dark"] .btn-nest-outline:hover,
+html[data-theme="dark"] .btn--outline:hover,
+html[data-theme="dark"] .btn-outline:hover,
+html[data-theme="dark"] .btn-small:hover {
+  background-color: #342e28 !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .nest-input,
+html[data-theme="dark"] .nest-input-sand,
+html[data-theme="dark"] .custom-input {
+  background-color: var(--dm-elevated) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #8b8278 !important;
+}
+
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] .nav-link-nest,
+html[data-theme="dark"] .nav-item-link,
+html[data-theme="dark"] .nav__link {
+  color: #d6cec4;
+}
+
+html[data-theme="dark"] .nav-link:hover,
+html[data-theme="dark"] .nav-link-nest:hover,
+html[data-theme="dark"] .nav-link-nest.active,
+html[data-theme="dark"] .nav-item-link:hover,
+html[data-theme="dark"] .nav-item-link.is-active,
+html[data-theme="dark"] .nav__link:hover,
+html[data-theme="dark"] .nav__link--active {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .text-body-secondary,
+html[data-theme="dark"] .text-soft,
+html[data-theme="dark"] .text-muted-nest,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .brand-subtitle,
+html[data-theme="dark"] .brand__sub,
+html[data-theme="dark"] .tagline,
+html[data-theme="dark"] .small-text,
+html[data-theme="dark"] .card-desc {
+  color: var(--dm-muted) !important;
+}
+
+html[data-theme="dark"] .visitor-table th {
+  background-color: var(--dm-elevated) !important;
+  color: var(--dm-muted) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .visitor-table td,
+html[data-theme="dark"] .handover-bar,
+html[data-theme="dark"] .border,
+html[data-theme="dark"] .border-top,
+html[data-theme="dark"] .border-bottom {
+  border-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .number-card-highlight,
+html[data-theme="dark"] .number-card-highlight *,
+html[data-theme="dark"] .notice-amber,
+html[data-theme="dark"] .notice-amber *,
+html[data-theme="dark"] .banner-card,
+html[data-theme="dark"] .banner-card *,
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .notice *,
+html[data-theme="dark"] .leave-banner,
+html[data-theme="dark"] .leave-banner * {
+  color: #181615 !important;
+}
+
+html[data-theme="dark"] .leave-banner .icon-box.big {
+  background-color: #181615 !important;
+  color: #e07148 !important;
+}
+
+html[data-theme="dark"] .roles-cta-section {
+  background-color: #a94420 !important;
+}
+
+html[data-theme="dark"] .roles-heading,
+html[data-theme="dark"] .roles-kicker,
+html[data-theme="dark"] .roles-subtext {
+  color: #ffffff !important;
+}

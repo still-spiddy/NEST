@@ -6,6 +6,8 @@
   <title>NEST Main Gate Desk</title>
   <!-- Linking external CSS file -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/dark_mode.css">
+  <script src="../script/theme.js"></script>
 </head>
 <body>
   <!-- Top Navigation Bar -->
@@ -17,7 +19,10 @@
         <p class="brand-subtitle">IIIT LUCKNOW MAIN GATE DESK</p>
       </div>
     </div>
-    <button class="btn-outline">Login / Switch role</button>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode"></button>
+      <button class="btn-outline">Login / Switch role</button>
+    </div>
   </header>
 
   <!-- Main Page Container -->

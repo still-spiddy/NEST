@@ -7,6 +7,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="../css/Warden_Dashboard.css" rel="stylesheet">
+  <link href="../css/dark_mode.css" rel="stylesheet">
+  <script src="../script/theme.js"></script>
   <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -26,7 +28,10 @@
           <a href="#quick-notice" class="link">Post notice</a>
         </nav>
       </div>
-      <a href="#" id="logoutBtn" class="btn btn-gray-line">Sign out / Switch role</a>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode"></button>
+        <a href="#" id="logoutBtn" class="btn btn-gray-line">Sign out / Switch role</a>
+      </div>
     </div>
   </header>
 
