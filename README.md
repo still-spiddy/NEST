@@ -27,6 +27,7 @@
 
 ```text
 NEST/
+├── index.html                      # Landing page (root entrypoint)
 ├── css/
 │   ├── admin room allotment.css
 │   ├── dark_mode.css
@@ -42,7 +43,6 @@ NEST/
 │   ├── 02_rls_and_storage.sql
 │   └── 03_seed.sql
 ├── pages/
-│   ├── index.html                  # Landing page
 │   ├── sign _in_ page.html         # Role-based sign-in & module preview
 │   ├── Student_dashboard.html      # Student home dashboard
 │   ├── student_complaint.html      # Raise, filter, track & rate complaints
