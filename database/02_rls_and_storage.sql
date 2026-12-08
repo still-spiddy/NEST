@@ -2,6 +2,11 @@
 -- NEST Row Level Security (RLS) Policies & Storage Setup (Idempotent)
 -- ============================================================================
 
+-- Grant schema, table, and sequence privileges to authenticated users (RLS enforces per-row access)
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+
 -- Allow both legacy 'MessComitee' and corrected 'MessCommittee' spellings
 ALTER TABLE public.profiles
   DROP CONSTRAINT IF EXISTS profiles_role_check;
