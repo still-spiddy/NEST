@@ -69,10 +69,10 @@
             <p class="label brand-text">LEAVE REQUESTS</p>
             <h2 class="section-title">Requests to review</h2>
           </div>
-          <a href="#" class="link brand-text text-sm fw-semibold">View all 4</a>
+          <a href="#leave-requests" class="link brand-text text-sm fw-semibold">View all 4</a>
         </div>
 
-        <ul class="request-list">
+        <ul id="wardenLeaveList" class="request-list">
           <li class="request d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
               <p class="fw-semibold">Ishita Rao · B-102</p>
@@ -126,12 +126,14 @@
           <li class="d-flex justify-content-between"><span>Other</span><span>0</span></li>
         </ul>
 
-        <form class="assign">
+        <form id="assignForm" class="assign">
           <p class="text-sm fw-semibold">Assign next unassigned complaint</p>
-          <select class="form-select">
+          <select id="assignStaffSelect" class="form-select">
             <option>Rakesh Singh · Electrician</option>
+            <option>Campus Network Team</option>
+            <option>Campus Plumbing Team</option>
           </select>
-          <button class="btn btn-brand assign-btn">Assign next</button>
+          <button type="submit" class="btn btn-brand assign-btn">Assign next</button>
         </form>
       </aside>
 
@@ -143,8 +145,21 @@
           <p class="label brand-text">QUICK NOTICE</p>
           <h2 class="section-title">Post a notice to Block B</h2>
         </div>
-        <button class="btn btn-brand-line">Open composer</button>
+        <button type="button" id="openNoticeComposerBtn" class="btn btn-brand-line">Open composer</button>
       </div>
+      <form id="noticeComposerForm" class="mt-3 d-none">
+        <div class="row g-2">
+          <div class="col-12 col-md-5">
+            <input id="noticeTitleInput" type="text" class="form-control" placeholder="Notice title" required>
+          </div>
+          <div class="col-12 col-md-5">
+            <input id="noticeBodyInput" type="text" class="form-control" placeholder="Notice message" required>
+          </div>
+          <div class="col-12 col-md-2">
+            <button type="submit" class="btn btn-brand w-100">Publish</button>
+          </div>
+        </div>
+      </form>
     </section>
 
   </main>
@@ -152,10 +167,110 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../script/supabase.js"></script>
   <script src="../script/auth.js"></script>
+  <script src="../script/db.js"></script>
   <script>
-    protectDashboard("Warden", {
-      logoutSelector: "#logoutBtn",
-    });
+    (function () {
+      let currentWarden = null;
+      let unassignedComplaints = [];
+
+      document.getElementById("openNoticeComposerBtn")?.addEventListener("click", () => {
+        document.getElementById("noticeComposerForm")?.classList.toggle("d-none");
+      });
+
+      document.getElementById("noticeComposerForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentWarden || typeof nestDB === "undefined") return;
+        const { error } = await nestDB.postNotice({
+          title: document.getElementById("noticeTitleInput").value.trim(),
+          body: document.getElementById("noticeBodyInput").value.trim(),
+          target_scope: currentWarden.assigned_block || "Block B",
+          author_id: currentWarden.id,
+          author_label: `${currentWarden.full_name}, ${currentWarden.assigned_block || "Block B"}`,
+        });
+        if (error) {
+          alert(error.message);
+          return;
+        }
+        e.target.reset();
+        e.target.classList.add("d-none");
+        alert("Notice published.");
+      });
+
+      document.getElementById("assignForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (typeof nestDB === "undefined" || unassignedComplaints.length === 0) {
+          alert("No unassigned complaints in queue.");
+          return;
+        }
+        const teamLabel = document.getElementById("assignStaffSelect").value;
+        const nextCmp = unassignedComplaints.shift();
+        const { error } = await nestDB.assignComplaint(nextCmp.id, teamLabel);
+        if (error) {
+          alert(error.message);
+          return;
+        }
+        alert(`Assigned "${nextCmp.title}" to ${teamLabel}.`);
+      });
+
+      protectDashboard("Warden", {
+        logoutSelector: "#logoutBtn",
+        onAuthorized: async function (profile) {
+          currentWarden = profile;
+          if (typeof nestDB === "undefined") return;
+          const block = profile.assigned_block || "Block B";
+
+          const [{ data: leaves }, { data: complaints }] = await Promise.all([
+            nestDB.getBlockLeaves(block, "pending"),
+            nestDB.getBlockComplaints(block),
+          ]);
+
+          if (Array.isArray(complaints)) {
+            unassignedComplaints = complaints.filter((c) => c.status === "open" && !c.assigned_team_label);
+          }
+
+          if (Array.isArray(leaves) && leaves.length > 0) {
+            const list = document.getElementById("wardenLeaveList");
+            list.replaceChildren();
+            leaves.forEach((lv) => {
+              const li = document.createElement("li");
+              li.className = "request d-flex flex-wrap justify-content-between align-items-center gap-3";
+              const info = document.createElement("div");
+              const p1 = document.createElement("p");
+              p1.className = "fw-semibold";
+              p1.textContent = `${lv.student?.full_name || "Student"} · ${lv.block}`;
+              const p2 = document.createElement("p");
+              p2.className = "request-meta";
+              p2.textContent = `${lv.from_date} – ${lv.to_date} · ${lv.reason}`;
+              info.append(p1, p2);
+
+              const actions = document.createElement("div");
+              actions.className = "d-flex gap-2";
+              const approveBtn = document.createElement("button");
+              approveBtn.type = "button";
+              approveBtn.className = "btn btn-sm btn-green";
+              approveBtn.textContent = "Approve";
+              approveBtn.addEventListener("click", async () => {
+                const { error } = await nestDB.reviewLeave(lv.id, "approved", profile.id);
+                if (!error) li.remove();
+              });
+
+              const rejectBtn = document.createElement("button");
+              rejectBtn.type = "button";
+              rejectBtn.className = "btn btn-sm btn-red-line";
+              rejectBtn.textContent = "Reject";
+              rejectBtn.addEventListener("click", async () => {
+                const { error } = await nestDB.reviewLeave(lv.id, "rejected", profile.id);
+                if (!error) li.remove();
+              });
+
+              actions.append(approveBtn, rejectBtn);
+              li.append(info, actions);
+              list.appendChild(li);
+            });
+          }
+        },
+      });
+    })();
   </script>
 </body>
 </html>

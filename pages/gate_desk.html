@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEST Main Gate Desk</title>
   <!-- Linking external CSS file -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/gate_desk.css">
 </head>
 <body>
   <!-- Top Navigation Bar -->
@@ -17,7 +17,7 @@
         <p class="brand-subtitle">IIIT LUCKNOW MAIN GATE DESK</p>
       </div>
     </div>
-    <button class="btn-outline">Login / Switch role</button>
+    <button type="button" id="logoutBtn" class="btn-outline">Sign out / Switch role</button>
   </header>
 
   <!-- Main Page Container -->
@@ -35,15 +35,15 @@
       <h3>Add a visitor</h3>
       <p class="card-desc">Check the details once, then log entry before access is granted.</p>
 
-      <form action="#">
+      <form id="visitorForm" action="#" novalidate>
         <div class="form-group">
           <label for="visitor-name">Visitor name</label>
-          <input type="text" id="visitor-name" placeholder="e.g. Sanjay Sharma">
+          <input type="text" id="visitor-name" placeholder="e.g. Sanjay Sharma" required>
         </div>
 
         <div class="form-group">
           <label for="visiting-student">Visiting student</label>
-          <input type="text" id="visiting-student" placeholder="Name or roll number">
+          <input type="text" id="visiting-student" placeholder="Name or roll number" required>
         </div>
 
         <!-- Two-column row for Relation and Phone -->
@@ -60,10 +60,11 @@
 
           <div class="form-group">
             <label for="phone">Phone number</label>
-            <input type="tel" id="phone" placeholder="10-digit number">
+            <input type="tel" id="phone" placeholder="10-digit number" required>
           </div>
         </div>
 
+        <p id="visitorFormMessage" class="small-text" role="alert" style="margin: 8px 0; color: #b43c2e; display: none;"></p>
         <button type="submit" class="btn-primary">Log entry &rarr;</button>
       </form>
 
@@ -85,11 +86,11 @@
       <!-- 3 Stats Boxes -->
       <div class="stats-grid">
         <div class="stat-box">
-          <span class="stat-number">3</span>
+          <span class="stat-number" id="insideCountStat">3</span>
           <span class="stat-label">visitors inside</span>
         </div>
         <div class="stat-box">
-          <span class="stat-number">18</span>
+          <span class="stat-number" id="todayEntriesStat">18</span>
           <span class="stat-label">entries today</span>
         </div>
         <div class="stat-box">
@@ -99,53 +100,201 @@
       </div>
 
       <!-- Active Visitors Table -->
-      <h4>Inside the hostel 3</h4>
-      <table class="visitor-table">
-        <thead>
-          <tr>
-            <th>VISITOR</th>
-            <th>VISITING</th>
-            <th>PHONE</th>
-            <th>RELATION</th>
-            <th>IN</th>
-            <th>OUT</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Ishita Rao</strong></td>
-            <td>Meera Rao B-102</td>
-            <td>98765 41230</td>
-            <td>Mother</td>
-            <td>16:10</td>
-            <td><button class="btn-small">Mark exit</button></td>
-          </tr>
-          <tr>
-            <td><strong>Vikram Mehta</strong></td>
-            <td>Kabir Mehta B-209</td>
-            <td>98112 78451</td>
-            <td>Father</td>
-            <td>16:35</td>
-            <td><button class="btn-small">Mark exit</button></td>
-          </tr>
-          <tr>
-            <td><strong>Priya Kulkarni</strong></td>
-            <td>Neha Kulkarni B-315</td>
-            <td>99880 31567</td>
-            <td>Guardian</td>
-            <td>17:05</td>
-            <td><button class="btn-small">Mark exit</button></td>
-          </tr>
-        </tbody>
-      </table>
+      <h4 id="insideHeading">Inside the hostel 3</h4>
+      <div class="table-responsive">
+        <table class="visitor-table">
+          <thead>
+            <tr>
+              <th>VISITOR</th>
+              <th>VISITING</th>
+              <th>PHONE</th>
+              <th>RELATION</th>
+              <th>IN</th>
+              <th>OUT</th>
+            </tr>
+          </thead>
+          <tbody id="visitorTableBody">
+            <tr>
+              <td><strong>Ishita Rao</strong></td>
+              <td>Meera Rao B-102</td>
+              <td>98765 41230</td>
+              <td>Mother</td>
+              <td>16:10</td>
+              <td><button type="button" class="btn-small js-mark-exit">Mark exit</button></td>
+            </tr>
+            <tr>
+              <td><strong>Vikram Mehta</strong></td>
+              <td>Kabir Mehta B-209</td>
+              <td>98112 78451</td>
+              <td>Father</td>
+              <td>16:35</td>
+              <td><button type="button" class="btn-small js-mark-exit">Mark exit</button></td>
+            </tr>
+            <tr>
+              <td><strong>Priya Kulkarni</strong></td>
+              <td>Neha Kulkarni B-315</td>
+              <td>99880 31567</td>
+              <td>Guardian</td>
+              <td>17:05</td>
+              <td><button type="button" class="btn-small js-mark-exit">Mark exit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- Footer Handover Bar -->
       <div class="handover-bar">
         <p><strong>Shift handover is ready when you are.</strong><br>
-        <span class="small-text">3 visitors still inside no unlogged entries</span></p>
-        <button class="btn-outline">Review handover</button>
+        <span class="small-text" id="handoverSummary">3 visitors still inside · no unlogged entries</span></p>
+        <button type="button" id="handoverBtn" class="btn-outline">Review handover</button>
       </div>
     </section>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../script/supabase.js"></script>
+  <script src="../script/auth.js"></script>
+  <script src="../script/db.js"></script>
+  <script>
+    (function () {
+      let currentUserId = null;
+      const tbody = document.getElementById("visitorTableBody");
+      const insideStat = document.getElementById("insideCountStat");
+      const todayStat = document.getElementById("todayEntriesStat");
+      const insideHeading = document.getElementById("insideHeading");
+      const handoverSummary = document.getElementById("handoverSummary");
+      const msgEl = document.getElementById("visitorFormMessage");
+
+      function updateCounts() {
+        const count = tbody ? tbody.querySelectorAll("tr").length : 0;
+        if (insideStat) insideStat.textContent = String(count);
+        if (insideHeading) insideHeading.textContent = `Inside the hostel ${count}`;
+        if (handoverSummary) handoverSummary.textContent = `${count} visitors still inside · no unlogged entries`;
+      }
+
+      function renderVisitorRow(v) {
+        const tr = document.createElement("tr");
+        if (v.id) tr.dataset.visitorId = v.id;
+
+        const tdName = document.createElement("td");
+        const strong = document.createElement("strong");
+        strong.textContent = v.visitor_name;
+        tdName.appendChild(strong);
+
+        const tdStudent = document.createElement("td");
+        tdStudent.textContent = v.visiting_student_label;
+
+        const tdPhone = document.createElement("td");
+        tdPhone.textContent = v.phone;
+
+        const tdRel = document.createElement("td");
+        tdRel.textContent = v.relation;
+
+        const tdIn = document.createElement("td");
+        const d = v.entry_time ? new Date(v.entry_time) : new Date();
+        tdIn.textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+
+        const tdOut = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-small js-mark-exit";
+        btn.textContent = "Mark exit";
+        tdOut.appendChild(btn);
+
+        tr.append(tdName, tdStudent, tdPhone, tdRel, tdIn, tdOut);
+        return tr;
+      }
+
+      document.getElementById("visitorForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const visitorName = document.getElementById("visitor-name").value.trim();
+        const visitingStudent = document.getElementById("visiting-student").value.trim();
+        const relation = document.getElementById("relation").value;
+        const phone = document.getElementById("phone").value.trim();
+
+        if (!visitorName || !visitingStudent || !/^\d{10}$/.test(phone.replace(/\s+/g, ""))) {
+          if (msgEl) {
+            msgEl.textContent = "Enter visitor name, visiting student, and a valid 10-digit phone number.";
+            msgEl.style.display = "block";
+          }
+          return;
+        }
+        if (msgEl) msgEl.style.display = "none";
+
+        let created = {
+          visitor_name: visitorName,
+          visiting_student_label: visitingStudent,
+          relation,
+          phone,
+          entry_time: new Date().toISOString(),
+        };
+
+        if (typeof nestDB !== "undefined") {
+          const { data, error } = await nestDB.logVisitorEntry({
+            visitor_name: visitorName,
+            visiting_student_label: visitingStudent,
+            relation,
+            phone,
+            logged_in_by: currentUserId,
+            shift_name: "Evening",
+          });
+          if (error) {
+            if (msgEl) {
+              msgEl.textContent = error.message;
+              msgEl.style.display = "block";
+            }
+            return;
+          }
+          if (data) created = data;
+        }
+
+        tbody?.prepend(renderVisitorRow(created));
+        if (todayStat) todayStat.textContent = String(Number(todayStat.textContent || 0) + 1);
+        updateCounts();
+        e.target.reset();
+      });
+
+      tbody?.addEventListener("click", async (e) => {
+        const exitBtn = e.target.closest(".js-mark-exit");
+        if (!exitBtn) return;
+        const row = exitBtn.closest("tr");
+        const id = row?.dataset.visitorId;
+        if (id && typeof nestDB !== "undefined") {
+          const { error } = await nestDB.markVisitorExit(id, currentUserId);
+          if (error) {
+            alert(error.message);
+            return;
+          }
+        }
+        row?.remove();
+        updateCounts();
+      });
+
+      document.getElementById("handoverBtn")?.addEventListener("click", () => {
+        const count = tbody ? tbody.querySelectorAll("tr").length : 0;
+        alert(`Shift handover summary: ${count} active visitor(s) currently inside the hostel.`);
+      });
+
+      protectDashboard("Security", {
+        logoutSelector: "#logoutBtn",
+        onAuthorized: async function (profile) {
+          currentUserId = profile.id;
+          if (typeof nestDB === "undefined") return;
+          const [{ data: visitors }, { count: todayCount }] = await Promise.all([
+            nestDB.getActiveVisitors(),
+            nestDB.getTodayVisitorsCount(),
+          ]);
+          if (Array.isArray(visitors) && tbody) {
+            tbody.replaceChildren();
+            visitors.forEach((v) => tbody.appendChild(renderVisitorRow(v)));
+            updateCounts();
+          }
+          if (typeof todayCount === "number" && todayStat) {
+            todayStat.textContent = String(todayCount);
+          }
+        },
+      });
+    })();
+  </script>
 </body>
 </html>
