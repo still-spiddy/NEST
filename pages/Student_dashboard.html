@@ -6,8 +6,11 @@
   <title>NEST — Student Home</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="../css/Student_dashboard.css" />
+<<<<<<< HEAD
   <link rel="stylesheet" href="../css/dark_mode.css" />
   <script src="../script/theme.js"></script>
+=======
+>>>>>>> 1f8f79ea546d64b15e366d40c011f0c2b226827f
 </head>
 <body>
   <!-- Top Navigation Bar -->
@@ -15,14 +18,14 @@
     <div class="container py-2 py-md-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
       <div class="lh-sm">
         <div class="fw-bold text-accent">NEST</div>
-        <div class="kicker">STUDENT &middot; BLOCK B &middot; ROOM B-214</div>
+        <div class="kicker" id="studentTopMeta">STUDENT &middot; BLOCK B &middot; ROOM B-214</div>
       </div>
 
       <nav class="d-flex flex-wrap gap-3 gap-lg-4" aria-label="Main navigation">
         <a href="#top" class="nav-item-link is-active">Home</a>
         <a href="#room" class="nav-item-link">My room</a>
-        <a href="#complaints" class="nav-item-link">Complaints</a>
-        <a href="#leave" class="nav-item-link">Leave &amp; outpass</a>
+        <a href="student_complaint.html" class="nav-item-link">Complaints</a>
+        <a href="Leave_Record.html" class="nav-item-link">Leave &amp; outpass</a>
         <a href="#mess" class="nav-item-link">Mess</a>
         <a href="#fees" class="nav-item-link">Fees &amp; dues</a>
         <a href="#notices" class="nav-item-link">Notices</a>
@@ -66,17 +69,17 @@
               <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
             </svg>
           </div>
-          <h2 class="h5 fw-bold mb-3">B-214 &middot; 2nd floor</h2>
+          <h2 class="h5 fw-bold mb-3" id="roomHeading">B-214 &middot; 2nd floor</h2>
 
           <div class="bg-soft rounded-3 p-3 d-flex align-items-center gap-3">
-            <div class="avatar rounded-circle d-grid flex-shrink-0">RV</div>
+            <div class="avatar rounded-circle d-grid flex-shrink-0" id="roommateAvatar">RV</div>
             <div>
-              <p class="small fw-semibold mb-0">Rohan Verma &middot; Roommate</p>
-              <p class="text-body-secondary text-xs mb-0">CSE, 2nd year</p>
+              <p class="small fw-semibold mb-0" id="roommateName">Rohan Verma &middot; Roommate</p>
+              <p class="text-body-secondary text-xs mb-0" id="roommateMeta">CSE, 2nd year</p>
             </div>
           </div>
 
-          <a href="#room" class="text-link mt-auto pt-3">Why I got this room &rarr;</a>
+          <button type="button" id="whyRoomBtn" class="btn btn-link p-0 text-start text-link mt-auto pt-3">Why I got this room &rarr;</button>
         </article>
       </div>
 
@@ -85,15 +88,15 @@
         <article class="card h-100 p-3 p-sm-4" id="leave">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="kicker">LEAVE &amp; OUTPASS</span>
-            <a href="#leave" class="text-link">Raise new</a>
+            <a href="Leave_Record.html" class="text-link">Raise new</a>
           </div>
-          <h2 class="h5 fw-bold mb-1">Home visit</h2>
-          <p class="text-body-secondary small mb-2">18 Oct&ndash;21 Oct</p>
-          <span class="badge rounded-pill bg-soft text-accent align-self-start fw-semibold px-2 py-1 mb-3">Approved by warden</span>
+          <h2 class="h5 fw-bold mb-1" id="leaveWidgetTitle">Home visit</h2>
+          <p class="text-body-secondary small mb-2" id="leaveWidgetDates">18 Oct&ndash;21 Oct</p>
+          <span class="badge rounded-pill bg-soft text-accent align-self-start fw-semibold px-2 py-1 mb-3" id="leaveWidgetStatus">Approved by warden</span>
 
-          <button class="btn btn-accent w-100 rounded-3 fw-semibold mt-auto py-2" type="button">
+          <a href="Leave_Record.html" class="btn btn-accent w-100 rounded-3 fw-semibold mt-auto py-2" id="showQrBtn">
             Show QR outpass
-          </button>
+          </a>
         </article>
       </div>
 
@@ -102,11 +105,11 @@
         <article class="card h-100 p-3 p-sm-4" id="complaints">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="kicker">MY COMPLAINTS</span>
-            <a href="#complaints" class="text-link">View all</a>
+            <a href="student_complaint.html" class="text-link">View all</a>
           </div>
-          <h2 class="h5 fw-bold mb-3">2 active</h2>
+          <h2 class="h5 fw-bold mb-3" id="complaintsActiveHeading">2 active</h2>
 
-          <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small">
+          <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small" id="complaintsWidgetList">
             <li class="d-flex justify-content-between align-items-center gap-2">
               <span>Wi-Fi drops in B-wing</span>
               <span class="text-accent fw-semibold text-nowrap">In progress</span>
@@ -117,7 +120,7 @@
             </li>
             <li class="d-flex justify-content-between align-items-center gap-2">
               <span>Leaking tap, washroom</span>
-              <a href="#complaints" class="text-link text-sage text-nowrap">Resolved &middot; rate it</a>
+              <a href="student_complaint.html" class="text-link text-sage text-nowrap">Resolved &middot; rate it</a>
             </li>
           </ul>
         </article>
@@ -134,30 +137,30 @@
               <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
             </svg>
           </div>
-          <h2 class="h5 fw-bold mb-3">Wednesday, 18 October</h2>
+          <h2 class="h5 fw-bold mb-3" id="messDateHeading">Wednesday, 18 October</h2>
 
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-4">
               <div class="bg-white border rounded-3 p-3 h-100">
                 <span class="kicker d-block">BREAKFAST</span>
-                <p class="small fw-semibold mb-0 mt-1">Poha &middot; Fruit</p>
+                <p class="small fw-semibold mb-0 mt-1" id="messBreakfast">Poha &middot; Fruit</p>
               </div>
             </div>
             <div class="col-12 col-sm-4">
               <div class="bg-white border rounded-3 p-3 h-100">
                 <span class="kicker d-block">LUNCH</span>
-                <p class="small fw-semibold mb-0 mt-1">Rajma &middot; Rice</p>
+                <p class="small fw-semibold mb-0 mt-1" id="messLunch">Rajma &middot; Rice</p>
               </div>
             </div>
             <div class="col-12 col-sm-4">
               <div class="bg-white border rounded-3 p-3 h-100">
                 <span class="kicker d-block">DINNER</span>
-                <p class="small fw-semibold mb-0 mt-1">Paneer &middot; Roti</p>
+                <p class="small fw-semibold mb-0 mt-1" id="messDinner">Paneer &middot; Roti</p>
               </div>
             </div>
           </div>
 
-          <button class="btn btn-accent-outline rounded-pill align-self-start fw-semibold px-3 py-1" type="button">
+          <button id="rateMealBtn" class="btn btn-accent-outline rounded-pill align-self-start fw-semibold px-3 py-1" type="button">
             Rate last meal
           </button>
         </article>
@@ -170,7 +173,7 @@
             <span class="kicker">FEES &amp; DUES</span>
           </div>
 
-          <div class="d-flex flex-column gap-3 small mb-3">
+          <div class="d-flex flex-column gap-3 small mb-3" id="feesWidgetList">
             <div class="d-flex justify-content-between align-items-start gap-2">
               <div>
                 <p class="fw-medium mb-0">Hostel fee, this semester</p>
@@ -186,8 +189,8 @@
           </div>
 
           <div class="d-flex gap-2 mt-auto pt-2">
-            <button class="btn btn-accent rounded-3 fw-semibold px-3" type="button">Pay now</button>
-            <button class="btn bg-white border rounded-3 fw-semibold px-3" type="button">Receipt</button>
+            <button id="payFeeBtn" class="btn btn-accent rounded-3 fw-semibold px-3" type="button">Pay now</button>
+            <button id="viewReceiptBtn" class="btn bg-white border rounded-3 fw-semibold px-3" type="button">Receipt</button>
           </div>
         </article>
       </div>
@@ -204,7 +207,7 @@
           </div>
           <h2 class="h5 fw-bold mb-3">Keep in the loop</h2>
 
-          <div class="row g-3">
+          <div class="row g-3" id="noticesWidgetList">
             <div class="col-12 col-md-6">
               <div class="notice-amber rounded-3 p-3 h-100">
                 <span class="kicker d-block text-dark-muted">PINNED &middot; ALL HOSTELS</span>
@@ -229,14 +232,155 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../script/supabase.js"></script>
   <script src="../script/auth.js"></script>
+  <script src="../script/db.js"></script>
   <script>
+    let roomReasonText = "Matched 2nd-year preference and Block B availability.";
+    document.getElementById("whyRoomBtn")?.addEventListener("click", () => {
+      alert(roomReasonText);
+    });
+
     protectDashboard("Student", {
       logoutSelector: "#logoutBtn",
-      onAuthorized: function (profile) {
+      onAuthorized: async function (profile) {
         const greetingEl = document.querySelector("h1.greeting");
         if (greetingEl && profile.full_name) {
           const firstName = profile.full_name.trim().split(/\s+/)[0];
           greetingEl.textContent = `Welcome, ${firstName}`;
+        }
+
+        if (typeof nestDB === "undefined") return;
+
+        const [{ data: room }, { data: leaves }, { data: complaints }, { data: menus }, { data: fees }, { data: notices }] = await Promise.all([
+          nestDB.getMyRoom(profile.id),
+          nestDB.getMyLeaves(profile.id),
+          nestDB.getMyComplaints(profile.id),
+          nestDB.getMessMenu(new Date().toISOString().slice(0, 10)),
+          nestDB.getMyFees(profile.id),
+          nestDB.getNotices(),
+        ]);
+
+        let latestMenuId = null;
+        if (Array.isArray(menus) && menus.length > 0) {
+          document.getElementById("messDateHeading").textContent = new Date().toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          });
+          menus.forEach((m) => {
+            if (m.meal_type === "Breakfast") document.getElementById("messBreakfast").textContent = m.items;
+            if (m.meal_type === "Lunch") document.getElementById("messLunch").textContent = m.items;
+            if (m.meal_type === "Dinner") document.getElementById("messDinner").textContent = m.items;
+            latestMenuId = m.id;
+          });
+        }
+
+        document.getElementById("rateMealBtn")?.addEventListener("click", async () => {
+          if (!latestMenuId) {
+            alert("No active mess menu found for today.");
+            return;
+          }
+          const score = Number(prompt("Rate today's meal (1 to 5):", "5"));
+          if (!score || score < 1 || score > 5) return;
+          const { error } = await nestDB.submitMessFeedback(latestMenuId, profile.id, score);
+          alert(error ? error.message : `Saved your ${score}/5 rating.`);
+        });
+
+        if (Array.isArray(fees) && fees.length > 0) {
+          const feesBox = document.getElementById("feesWidgetList");
+          feesBox.replaceChildren();
+          fees.forEach((f) => {
+            const row = document.createElement("div");
+            row.className = "d-flex justify-content-between align-items-start gap-2";
+            const left = document.createElement("div");
+            const titleP = document.createElement("p");
+            titleP.className = "fw-medium mb-0";
+            titleP.textContent = f.title;
+            const subP = document.createElement("p");
+            subP.className = "text-body-secondary text-xs mb-0";
+            subP.textContent = f.receipt_number ? `Receipt ${f.receipt_number}` : `₹${f.amount}`;
+            left.append(titleP, subP);
+            const st = document.createElement("span");
+            st.className = f.status === "paid" ? "text-sage fw-semibold" : "text-accent fw-semibold";
+            st.textContent = f.status === "paid" ? "Paid" : `Due ${f.due_date}`;
+            row.append(left, st);
+            feesBox.appendChild(row);
+          });
+        }
+
+        document.getElementById("payFeeBtn")?.addEventListener("click", () => {
+          const pending = Array.isArray(fees) ? fees.find((f) => f.status !== "paid") : null;
+          alert(pending ? `Pending due: ${pending.title} (₹${pending.amount}, due ${pending.due_date}).` : "All hostel & mess dues are paid.");
+        });
+
+        document.getElementById("viewReceiptBtn")?.addEventListener("click", () => {
+          const paid = Array.isArray(fees) ? fees.find((f) => f.receipt_number) : null;
+          alert(paid ? `Receipt ${paid.receipt_number} — ${paid.title} (₹${paid.amount})` : "Receipt HST-2023-418 — Hostel fee, this semester.");
+        });
+
+        if (Array.isArray(notices) && notices.length > 0) {
+          const noticesRow = document.getElementById("noticesWidgetList");
+          noticesRow.replaceChildren();
+          notices.slice(0, 2).forEach((n) => {
+            const col = document.createElement("div");
+            col.className = "col-12 col-md-6";
+            const card = document.createElement("div");
+            card.className = n.is_pinned ? "notice-amber rounded-3 p-3 h-100" : "bg-soft rounded-3 p-3 h-100";
+            const kicker = document.createElement("span");
+            kicker.className = n.is_pinned ? "kicker d-block text-dark-muted" : "kicker d-block text-accent";
+            kicker.textContent = n.is_pinned ? `PINNED · ${n.target_scope.replace("_", " ").toUpperCase()}` : n.target_scope.toUpperCase();
+            const title = document.createElement("p");
+            title.className = "small fw-bold my-1";
+            title.textContent = n.title;
+            const meta = document.createElement("p");
+            meta.className = n.is_pinned ? "text-dark-muted text-xs mb-0" : "text-body-secondary text-xs mb-0";
+            const dStr = new Date(n.published_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+            meta.textContent = `${n.author_label} · ${dStr}`;
+            card.append(kicker, title, meta);
+            col.appendChild(card);
+            noticesRow.appendChild(col);
+          });
+        }
+
+        if (room?.rooms) {
+          const topMeta = document.getElementById("studentTopMeta");
+          if (topMeta) topMeta.textContent = `STUDENT · ${room.rooms.block.toUpperCase()} · ROOM ${room.rooms.room_code}`;
+          const roomH = document.getElementById("roomHeading");
+          if (roomH) roomH.textContent = `${room.rooms.room_code} · Floor ${room.rooms.floor}`;
+          if (room.allotment_reason) roomReasonText = room.allotment_reason;
+
+          const { data: mates } = await nestDB.getRoommates(room.room_id, room.cycle_id, profile.id);
+          if (Array.isArray(mates) && mates[0]?.profiles) {
+            const mate = mates[0].profiles;
+            const initials = mate.full_name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+            document.getElementById("roommateAvatar").textContent = initials || "RM";
+            document.getElementById("roommateName").textContent = `${mate.full_name} · Roommate`;
+            document.getElementById("roommateMeta").textContent = `${mate.department || "Hostel"} · Year ${mate.year_of_study || ""}`;
+          }
+        }
+
+        if (Array.isArray(leaves) && leaves[0]) {
+          const lv = leaves[0];
+          document.getElementById("leaveWidgetTitle").textContent = lv.leave_type;
+          document.getElementById("leaveWidgetDates").textContent = `${lv.from_date} – ${lv.to_date}`;
+          document.getElementById("leaveWidgetStatus").textContent = lv.status.toUpperCase();
+        }
+
+        if (Array.isArray(complaints) && complaints.length > 0) {
+          const activeCount = complaints.filter((c) => c.status !== "resolved").length;
+          document.getElementById("complaintsActiveHeading").textContent = `${activeCount} active`;
+          const ul = document.getElementById("complaintsWidgetList");
+          ul.replaceChildren();
+          complaints.slice(0, 3).forEach((c) => {
+            const li = document.createElement("li");
+            li.className = "d-flex justify-content-between align-items-center gap-2";
+            const t = document.createElement("span");
+            t.textContent = c.title;
+            const s = document.createElement("span");
+            s.className = c.status === "resolved" ? "text-sage fw-semibold text-nowrap" : "text-accent fw-semibold text-nowrap";
+            s.textContent = c.status.replace("_", " ");
+            li.append(t, s);
+            ul.appendChild(li);
+          });
         }
       },
     });

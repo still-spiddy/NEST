@@ -25,15 +25,19 @@
         <ul class="navbar-nav me-auto gap-lg-3 my-2 my-lg-0">
           <li class="nav-item"><a href="Student_dashboard.html" class="nav-link nav-link-nest">Home</a></li>
           <li class="nav-item"><a href="student_complaint.html" class="nav-link nav-link-nest active">Complaints</a></li>
-          <li class="nav-item"><a href="student_qr.html" class="nav-link nav-link-nest">Leave &amp; outpass</a></li>
-          <li class="nav-item"><a href="#" class="nav-link nav-link-nest">Mess</a></li>
-          <li class="nav-item"><a href="#" class="nav-link nav-link-nest">Fees &amp; dues</a></li>
-          <li class="nav-item"><a href="#" class="nav-link nav-link-nest">Notices</a></li>
+          <li class="nav-item"><a href="Leave_Record.html" class="nav-link nav-link-nest">Leave &amp; outpass</a></li>
+          <li class="nav-item"><a href="Student_dashboard.html#mess" class="nav-link nav-link-nest">Mess</a></li>
+          <li class="nav-item"><a href="Student_dashboard.html#fees" class="nav-link nav-link-nest">Fees &amp; dues</a></li>
+          <li class="nav-item"><a href="Student_dashboard.html#notices" class="nav-link nav-link-nest">Notices</a></li>
         </ul>
+<<<<<<< HEAD
         <div class="d-flex align-items-center gap-2">
           <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode"></button>
           <a href="sign _in_ page.html" class="btn btn-outline-nest px-3 py-2">Switch role</a>
         </div>
+=======
+        <a href="sign _in_ page.html" id="logoutBtn" class="btn btn-outline-nest px-3 py-2">Switch role</a>
+>>>>>>> 1f8f79ea546d64b15e366d40c011f0c2b226827f
       </div>
     </div>
   </header>
@@ -157,9 +161,9 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <span class="badge rounded-pill pill pill-progress mb-3">IN PROGRESS</span>
-          <p class="small mb-2"><strong>Campus Network Team:</strong> Access point diagnostics started on 2nd floor B-wing.</p>
-          <p class="small text-muted-nest mb-0">Last updated 17 Oct · 4:15 PM</p>
+          <span id="updateModalStatus" class="badge rounded-pill pill pill-progress mb-3">IN PROGRESS</span>
+          <p id="updateModalText" class="small mb-2"><strong>Campus Network Team:</strong> Access point diagnostics started on 2nd floor B-wing.</p>
+          <p id="updateModalTime" class="small text-muted-nest mb-0">Last updated 17 Oct · 4:15 PM</p>
         </div>
         <div class="modal-footer border-top">
           <button type="button" class="btn btn-outline-nest px-3" data-bs-dismiss="modal">Close</button>
@@ -197,32 +201,153 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../script/supabase.js"></script>
+  <script src="../script/auth.js"></script>
+  <script src="../script/db.js"></script>
   <script>
+    let currentProfile = null;
+    let activeComplaintIdForNote = null;
     const toast = new bootstrap.Toast(document.getElementById('liveToast'));
     const showToast = (msg) => {
       document.getElementById('toastMessage').textContent = msg;
       toast.show();
     };
 
+    function updateVisibleCount() {
+      const activeTab = document.querySelector('#statusFilter .active');
+      const filter = activeTab ? activeTab.dataset.filter : 'all';
+      let visible = 0;
+      document.querySelectorAll('#complaintList article').forEach((card) => {
+        const show = filter === 'all' || card.dataset.status === filter;
+        card.classList.toggle('d-none', !show);
+        if (show) visible++;
+      });
+      document.getElementById('complaintCount').textContent = `(${visible})`;
+    }
+
+    function createComplaintCard(c) {
+      const statusKey = c.status === 'in_progress' ? 'progress' : c.status;
+      const article = document.createElement('article');
+      article.className = `nest-card complaint-card is-${statusKey} p-4`;
+      article.dataset.status = statusKey;
+      if (c.id) article.dataset.complaintId = c.id;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'd-flex justify-content-between align-items-start gap-3';
+
+      const left = document.createElement('div');
+      const pills = document.createElement('div');
+      pills.className = 'd-flex flex-wrap gap-2 mb-2';
+
+      const statusBadge = document.createElement('span');
+      statusBadge.className = `badge rounded-pill pill pill-${statusKey}`;
+      statusBadge.textContent = c.status.replace('_', ' ').toUpperCase();
+
+      const catBadge = document.createElement('span');
+      catBadge.className = 'badge rounded-pill pill pill-sand';
+      catBadge.textContent = (c.category || 'OTHER').toUpperCase();
+
+      pills.append(statusBadge, catBadge);
+
+      const h3 = document.createElement('h3');
+      h3.className = 'fs-6 fw-bold mb-1';
+      h3.textContent = c.title;
+
+      const meta = document.createElement('div');
+      meta.className = 'small text-muted-nest';
+      const dateStr = c.created_at
+        ? new Date(c.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+        : 'Just now';
+      meta.textContent =
+        c.status === 'resolved'
+          ? `Resolved ${dateStr} · ${c.resolution_summary || 'Completed'}`
+          : `Raised ${dateStr} · ${c.assigned_team_label || 'Not yet assigned'}`;
+
+      left.append(pills, h3, meta);
+
+      if (c.status !== 'resolved') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-outline-nest px-3 py-2 text-nowrap';
+        btn.textContent = c.status === 'in_progress' ? 'View update' : 'Add note';
+        btn.setAttribute('data-bs-toggle', 'modal');
+        btn.setAttribute('data-bs-target', c.status === 'in_progress' ? '#updateModal' : '#noteModal');
+        btn.addEventListener('click', () => {
+          activeComplaintIdForNote = c.id || null;
+          if (c.status === 'in_progress') {
+            document.getElementById('updateModalLabel').textContent = c.title;
+            const latest = Array.isArray(c.complaint_updates) && c.complaint_updates.length > 0
+              ? c.complaint_updates[c.complaint_updates.length - 1]
+              : null;
+            document.getElementById('updateModalStatus').textContent = 'IN PROGRESS';
+            document.getElementById('updateModalText').textContent = latest
+              ? `${latest.author_label}: ${latest.message}`
+              : `${c.assigned_team_label || 'Maintenance Team'}: Assigned and under review.`;
+            document.getElementById('updateModalTime').textContent = latest?.created_at
+              ? `Last updated ${new Date(latest.created_at).toLocaleString('en-IN')}`
+              : 'Recently updated';
+          } else {
+            document.getElementById('noteModalLabel').textContent = `Add note · ${c.title}`;
+          }
+        });
+        wrapper.append(left, btn);
+        article.appendChild(wrapper);
+      } else {
+        wrapper.append(left);
+        article.appendChild(wrapper);
+
+        const ratingBox = document.createElement('div');
+        ratingBox.className = 'rating-box px-3 py-2 mt-3 d-flex flex-wrap justify-content-between align-items-center gap-2';
+        const promptLabel = document.createElement('span');
+        promptLabel.className = 'small fw-bold';
+        promptLabel.textContent = 'How was the fix?';
+        const starsWrap = document.createElement('div');
+        starsWrap.className = 'd-flex gap-2';
+        const currentRating = Number(c.rating || 0);
+        for (let i = 1; i <= 5; i++) {
+          const starBtn = document.createElement('button');
+          starBtn.type = 'button';
+          starBtn.className = i <= currentRating ? 'star-btn' : 'star-btn muted';
+          starBtn.setAttribute('aria-label', `${i} star`);
+          const icon = document.createElement('i');
+          icon.className = i <= currentRating ? 'bi bi-star-fill' : 'bi bi-star';
+          starBtn.appendChild(icon);
+          starBtn.addEventListener('click', async () => {
+            if (c.id && typeof nestDB !== 'undefined') {
+              await nestDB.rateComplaint(c.id, i);
+            }
+            starsWrap.querySelectorAll('.star-btn').forEach((s, idx) => {
+              s.querySelector('i').className = idx < i ? 'bi bi-star-fill' : 'bi bi-star';
+              s.classList.toggle('muted', idx >= i);
+            });
+            showToast(`Rated ${i} out of 5 stars.`);
+          });
+          starsWrap.appendChild(starBtn);
+        }
+        ratingBox.append(promptLabel, starsWrap);
+        article.appendChild(ratingBox);
+      }
+
+      return article;
+    }
+
     document.querySelectorAll('#statusFilter .nav-link').forEach((tab) => {
       tab.addEventListener('click', () => {
         document.querySelector('#statusFilter .active').classList.remove('active');
         tab.classList.add('active');
-
-        const filter = tab.dataset.filter;
-        let visible = 0;
-        document.querySelectorAll('#complaintList article').forEach((card) => {
-          const show = filter === 'all' || card.dataset.status === filter;
-          card.classList.toggle('d-none', !show);
-          if (show) visible++;
-        });
-        document.getElementById('complaintCount').textContent = `(${visible})`;
+        updateVisibleCount();
       });
     });
 
     document.querySelectorAll('#ratingStars .star-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const score = Number(btn.dataset.rating);
+        const card = btn.closest('article');
+        const cid = card?.dataset.complaintId;
+        if (cid && typeof nestDB !== 'undefined') {
+          await nestDB.rateComplaint(cid, score);
+        }
         document.querySelectorAll('#ratingStars .star-btn').forEach((s, i) => {
           s.querySelector('i').className = i < score ? 'bi bi-star-fill' : 'bi bi-star';
           s.classList.toggle('muted', i >= score);
@@ -232,22 +357,95 @@
     });
 
     const complaintForm = document.getElementById('complaintForm');
-    complaintForm.addEventListener('submit', (e) => {
+    complaintForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!complaintForm.checkValidity()) {
         complaintForm.classList.add('was-validated');
         return;
       }
+
+      const category = document.getElementById('category').value;
+      const details = document.getElementById('details').value.trim();
+      const locationInput = document.getElementById('location');
+      const locationVal = locationInput.value.trim();
+      const title = details.length > 48 ? `${details.slice(0, 45)}...` : details;
+
+      let created = {
+        category,
+        title,
+        description: details,
+        location: locationVal,
+        status: 'open',
+        created_at: new Date().toISOString(),
+      };
+
+      if (currentProfile && typeof nestDB !== 'undefined') {
+        let photoUrl = null;
+        const photoFile = document.getElementById('photo')?.files?.[0];
+        if (photoFile) {
+          const path = `${currentProfile.id}/${Date.now()}-${photoFile.name}`;
+          const { error: uploadErr } = await supabaseClient.storage
+            .from('complaint-photos')
+            .upload(path, photoFile);
+          if (!uploadErr) photoUrl = path;
+        }
+
+        const { data, error } = await nestDB.createComplaint({
+          student_id: currentProfile.id,
+          block: currentProfile.assigned_block || 'Block B',
+          location: locationVal,
+          category,
+          title,
+          description: details,
+          photo_url: photoUrl,
+        });
+        if (error) {
+          showToast(error.message);
+          return;
+        }
+        if (data) created = data;
+      }
+
+      const list = document.getElementById('complaintList');
+      list.prepend(createComplaintCard(created));
+      updateVisibleCount();
+
       complaintForm.reset();
+      locationInput.value = locationVal;
       complaintForm.classList.remove('was-validated');
       showToast('Complaint submitted to the campus team.');
     });
 
-    document.getElementById('noteForm').addEventListener('submit', (e) => {
+    document.getElementById('noteForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const noteText = document.getElementById('noteText').value.trim();
+      if (activeComplaintIdForNote && currentProfile && noteText && typeof nestDB !== 'undefined') {
+        await nestDB.addComplaintUpdate(
+          activeComplaintIdForNote,
+          currentProfile.id,
+          currentProfile.full_name,
+          noteText,
+          'open'
+        );
+      }
       bootstrap.Modal.getInstance(document.getElementById('noteModal')).hide();
       e.target.reset();
       showToast('Note added to your complaint.');
+    });
+
+    protectDashboard('Student', {
+      logoutSelector: '#logoutBtn',
+      onAuthorized: async function (profile) {
+        currentProfile = profile;
+        if (typeof nestDB === 'undefined') return;
+        const { data: complaints } = await nestDB.getMyComplaints(profile.id);
+        if (Array.isArray(complaints) && complaints.length > 0) {
+          const list = document.getElementById('complaintList');
+          list.replaceChildren();
+          complaints.forEach((c) => list.appendChild(createComplaintCard(c)));
+          updateVisibleCount();
+        }
+      },
     });
   </script>
 </body>

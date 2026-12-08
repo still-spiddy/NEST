@@ -5,7 +5,19 @@ const SIGN_IN_PAGE = "sign _in_ page.html";
 const ROLE_DASHBOARDS = {
     Student: "Student_dashboard.html",
     Warden: "Warden Dashboard.html",
+    Admin: "admin room allotment.html",
+    Security: "gate_desk.html",
 };
+
+/**
+ * Normalizes legacy role spellings to canonical role names.
+ * @param {string} role
+ * @returns {string}
+ */
+function normalizeRole(role) {
+    const trimmed = (role || "").trim();
+    return trimmed === "MessComitee" ? "MessCommittee" : trimmed;
+}
 
 /**
  * Checks whether an email address belongs to the @iiitl.ac.in domain.
@@ -88,7 +100,7 @@ async function loginUser(email, password, expectedRole) {
 
     const { data: profile, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("id, full_name, role")
+        .select("id, full_name, role, assigned_block, department, year_of_study, emergency_contact_name, emergency_contact_phone")
         .eq("id", data.user.id)
         .maybeSingle();
 
@@ -108,7 +120,7 @@ async function loginUser(email, password, expectedRole) {
         };
     }
 
-    if (profile.role !== expectedRole) {
+    if (normalizeRole(profile.role) !== normalizeRole(expectedRole)) {
         await supabaseClient.auth.signOut();
         return {
             ok: false,
@@ -116,14 +128,15 @@ async function loginUser(email, password, expectedRole) {
         };
     }
 
-    const dashboardFile = ROLE_DASHBOARDS[profile.role];
+    const canonicalRole = normalizeRole(profile.role);
+    const dashboardFile = ROLE_DASHBOARDS[canonicalRole];
     const dashboardUrl = getPageUrl(dashboardFile);
     if (!dashboardUrl) {
         return {
             ok: true,
             pendingDashboard: true,
             profile: profile,
-            message: `Signed in as ${profile.full_name} (${profile.role}), but the ${profile.role} dashboard is not available yet.`,
+            message: `Signed in as ${profile.full_name} (${canonicalRole}), but the ${canonicalRole} dashboard is not available yet.`,
         };
     }
 
@@ -209,7 +222,7 @@ async function protectDashboard(expectedRole, options = {}) {
 
     const { data: profile, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("id, full_name, role")
+        .select("id, full_name, role, assigned_block, department, year_of_study, emergency_contact_name, emergency_contact_phone")
         .eq("id", session.user.id)
         .maybeSingle();
 
@@ -218,8 +231,8 @@ async function protectDashboard(expectedRole, options = {}) {
         return;
     }
 
-    if (profile.role !== expectedRole) {
-        const ownDashboard = getPageUrl(ROLE_DASHBOARDS[profile.role]);
+    if (normalizeRole(profile.role) !== normalizeRole(expectedRole)) {
+        const ownDashboard = getPageUrl(ROLE_DASHBOARDS[normalizeRole(profile.role)]);
         if (ownDashboard) {
             window.location.href = ownDashboard;
         } else {

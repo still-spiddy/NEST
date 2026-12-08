@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   email TEXT NOT NULL UNIQUE CHECK (email ~* '^[^@\s]+@iiitl\.ac\.in$'),
   full_name TEXT NOT NULL,
   role TEXT NOT NULL DEFAULT 'Student'
-    CHECK (role IN ('Student', 'Warden', 'Admin', 'Security', 'MessComitee')),
+    CHECK (role IN ('Student', 'Warden', 'Admin', 'Security', 'MessComitee', 'MessCommittee')),
   roll_number TEXT UNIQUE,
   department TEXT,
   year_of_study SMALLINT CHECK (year_of_study BETWEEN 1 AND 6),
@@ -52,7 +52,7 @@ DECLARE
   v_name TEXT;
 BEGIN
   v_role := COALESCE(NEW.raw_user_meta_data->>'role', 'Student');
-  IF v_role NOT IN ('Student', 'Warden', 'Admin', 'Security', 'MessComitee') THEN
+  IF v_role NOT IN ('Student', 'Warden', 'Admin', 'Security', 'MessComitee', 'MessCommittee') THEN
     v_role := 'Student';
   END IF;
 
@@ -488,7 +488,7 @@ BEGIN
   FROM public.profiles
   WHERE id = auth.uid();
 
-  IF v_caller_role NOT IN ('Security', 'Admin') THEN
+  IF v_caller_role IS NULL OR v_caller_role NOT IN ('Security', 'Admin') THEN
     RAISE EXCEPTION 'Only Security or Admin can scan gate outpasses.';
   END IF;
 
@@ -552,3 +552,7 @@ BEGIN
   RAISE EXCEPTION 'Unsupported action: %', p_action;
 END;
 $$;
+
+REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM anon;
+GRANT EXECUTE ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) TO authenticated;

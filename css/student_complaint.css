@@ -55,6 +55,11 @@ body {
   border-radius: 0.75rem;
   font-size: 0.9rem;
 }
+.form-select.nest-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
 .nest-input-sand {
   background-color: var(--sand);
   border: 1px solid var(--border);
