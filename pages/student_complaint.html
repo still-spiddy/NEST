@@ -152,9 +152,9 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <span class="badge rounded-pill pill pill-progress mb-3">IN PROGRESS</span>
-          <p class="small mb-2"><strong>Campus Network Team:</strong> Access point diagnostics started on 2nd floor B-wing.</p>
-          <p class="small text-muted-nest mb-0">Last updated 17 Oct · 4:15 PM</p>
+          <span id="updateModalStatus" class="badge rounded-pill pill pill-progress mb-3">IN PROGRESS</span>
+          <p id="updateModalText" class="small mb-2"><strong>Campus Network Team:</strong> Access point diagnostics started on 2nd floor B-wing.</p>
+          <p id="updateModalTime" class="small text-muted-nest mb-0">Last updated 17 Oct · 4:15 PM</p>
         </div>
         <div class="modal-footer border-top">
           <button type="button" class="btn btn-outline-nest px-3" data-bs-dismiss="modal">Close</button>
@@ -268,16 +268,58 @@
           activeComplaintIdForNote = c.id || null;
           if (c.status === 'in_progress') {
             document.getElementById('updateModalLabel').textContent = c.title;
+            const latest = Array.isArray(c.complaint_updates) && c.complaint_updates.length > 0
+              ? c.complaint_updates[c.complaint_updates.length - 1]
+              : null;
+            document.getElementById('updateModalStatus').textContent = 'IN PROGRESS';
+            document.getElementById('updateModalText').textContent = latest
+              ? `${latest.author_label}: ${latest.message}`
+              : `${c.assigned_team_label || 'Maintenance Team'}: Assigned and under review.`;
+            document.getElementById('updateModalTime').textContent = latest?.created_at
+              ? `Last updated ${new Date(latest.created_at).toLocaleString('en-IN')}`
+              : 'Recently updated';
           } else {
             document.getElementById('noteModalLabel').textContent = `Add note · ${c.title}`;
           }
         });
         wrapper.append(left, btn);
+        article.appendChild(wrapper);
       } else {
         wrapper.append(left);
+        article.appendChild(wrapper);
+
+        const ratingBox = document.createElement('div');
+        ratingBox.className = 'rating-box px-3 py-2 mt-3 d-flex flex-wrap justify-content-between align-items-center gap-2';
+        const promptLabel = document.createElement('span');
+        promptLabel.className = 'small fw-bold';
+        promptLabel.textContent = 'How was the fix?';
+        const starsWrap = document.createElement('div');
+        starsWrap.className = 'd-flex gap-2';
+        const currentRating = Number(c.rating || 0);
+        for (let i = 1; i <= 5; i++) {
+          const starBtn = document.createElement('button');
+          starBtn.type = 'button';
+          starBtn.className = i <= currentRating ? 'star-btn' : 'star-btn muted';
+          starBtn.setAttribute('aria-label', `${i} star`);
+          const icon = document.createElement('i');
+          icon.className = i <= currentRating ? 'bi bi-star-fill' : 'bi bi-star';
+          starBtn.appendChild(icon);
+          starBtn.addEventListener('click', async () => {
+            if (c.id && typeof nestDB !== 'undefined') {
+              await nestDB.rateComplaint(c.id, i);
+            }
+            starsWrap.querySelectorAll('.star-btn').forEach((s, idx) => {
+              s.querySelector('i').className = idx < i ? 'bi bi-star-fill' : 'bi bi-star';
+              s.classList.toggle('muted', idx >= i);
+            });
+            showToast(`Rated ${i} out of 5 stars.`);
+          });
+          starsWrap.appendChild(starBtn);
+        }
+        ratingBox.append(promptLabel, starsWrap);
+        article.appendChild(ratingBox);
       }
 
-      article.appendChild(wrapper);
       return article;
     }
 

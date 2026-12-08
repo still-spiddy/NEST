@@ -201,6 +201,8 @@
   <script>
     (function () {
       let activeFilter = "all";
+      let activeBlockFilter = "Block B";
+      let activeFloorFilter = "2";
       let loadedRooms = [];
 
       function getCardStatus(card) {
@@ -215,7 +217,10 @@
         cols.forEach((col) => {
           const card = col.querySelector(".room-card");
           if (!card) return;
-          const matches = activeFilter === "all" || getCardStatus(card) === activeFilter;
+          const statusMatch = activeFilter === "all" || getCardStatus(card) === activeFilter;
+          const blockMatch = !card.dataset.block || activeBlockFilter === "all" || card.dataset.block === activeBlockFilter;
+          const floorMatch = !card.dataset.floor || activeFloorFilter === "all" || card.dataset.floor === activeFloorFilter;
+          const matches = statusMatch && blockMatch && floorMatch;
           col.classList.toggle("d-none", !matches);
           if (matches) visibleCount++;
         });
@@ -234,12 +239,29 @@
 
       document.querySelectorAll("details.dropdown .dropdown-item").forEach((item) => {
         item.addEventListener("click", () => {
+          const text = item.textContent.trim();
           const dropdown = item.closest("details.dropdown");
           const summaryLabel = dropdown?.querySelector("summary span");
-          if (summaryLabel) summaryLabel.textContent = item.textContent.trim();
+          if (summaryLabel) summaryLabel.textContent = text;
           dropdown.querySelectorAll(".dropdown-item").forEach((el) => el.classList.remove("dropdown-item--selected"));
           item.classList.add("dropdown-item--selected");
           if (dropdown) dropdown.open = false;
+
+          if (text.includes("floor")) {
+            activeBlockFilter = text.startsWith("Block A") ? "Block A" : "Block B";
+            const floorMatch = text.match(/(\d+)/);
+            activeFloorFilter = floorMatch ? floorMatch[1] : "all";
+          } else if (text === "All hostels") {
+            activeBlockFilter = "all";
+            activeFloorFilter = "all";
+          } else if (text.includes("Block A")) {
+            activeBlockFilter = "Block A";
+            activeFloorFilter = "all";
+          } else if (text.includes("Block B")) {
+            activeBlockFilter = "Block B";
+            activeFloorFilter = "all";
+          }
+          applyFilter();
         });
       });
 
@@ -269,7 +291,7 @@
         logoutSelector: "#logoutBtn",
         onAuthorized: async function () {
           if (typeof nestDB === "undefined") return;
-          const { data: rooms, error } = await nestDB.getRoomGrid("Block B");
+          const { data: rooms, error } = await nestDB.getRoomGrid();
           if (error || !rooms || rooms.length === 0) return;
           loadedRooms = rooms;
           const grid = document.getElementById("roomGrid");
@@ -283,6 +305,8 @@
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "room-card";
+            btn.dataset.block = room.block;
+            btn.dataset.floor = String(room.floor);
             if (room.status === "override") btn.classList.add("room-card--override");
             if (room.status === "vacant") btn.classList.add("room-card--vacant");
 

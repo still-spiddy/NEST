@@ -181,6 +181,17 @@ const nestDB = {
     return supabaseClient.from("mess_menus").select("*").eq("menu_date", dateISO);
   },
 
+  async submitMessFeedback(menuId, studentId, rating, comment = null) {
+    return supabaseClient
+      .from("mess_feedback")
+      .upsert(
+        { menu_id: menuId, student_id: studentId, rating, comment },
+        { onConflict: "menu_id,student_id" }
+      )
+      .select()
+      .single();
+  },
+
   async getMyFees(studentId) {
     return supabaseClient
       .from("fee_records")

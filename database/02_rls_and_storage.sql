@@ -76,7 +76,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF auth.uid() IS NOT NULL AND public.get_my_role() <> 'Admin' THEN
+  IF auth.uid() IS NOT NULL AND COALESCE(public.get_my_role(), '') <> 'Admin' THEN
     IF NEW.role IS DISTINCT FROM OLD.role OR NEW.assigned_block IS DISTINCT FROM OLD.assigned_block THEN
       RAISE EXCEPTION 'Only an Admin can modify role or assigned_block.';
     END IF;
@@ -98,7 +98,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF auth.uid() IS NOT NULL AND public.get_my_role() NOT IN ('Warden', 'Admin') THEN
+  IF auth.uid() IS NOT NULL AND COALESCE(public.get_my_role(), '') NOT IN ('Warden', 'Admin') THEN
     IF NEW.student_id IS DISTINCT FROM OLD.student_id
        OR NEW.block IS DISTINCT FROM OLD.block
        OR NEW.location IS DISTINCT FROM OLD.location
@@ -363,3 +363,8 @@ USING (
     OR public.get_my_role() IN ('Warden', 'Admin')
   )
 );
+
+-- Restrict QR outpass scan RPC execution strictly to authenticated users
+REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM anon;
+GRANT EXECUTE ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) TO authenticated;

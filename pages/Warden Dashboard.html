@@ -46,17 +46,17 @@
     <div id="occupancy" class="stats">
       <div class="panel stat lift">
         <p class="label gray-text">OCCUPANCY</p>
-        <p class="stat-value heading">92%</p>
-        <p class="stat-note">118 of 128 beds filled</p>
+        <p class="stat-value heading" id="statOccPct">92%</p>
+        <p class="stat-note" id="statOccNote">118 of 128 beds filled</p>
       </div>
       <div class="panel stat lift">
         <p class="label gray-text">OPEN COMPLAINTS</p>
-        <p class="stat-value heading red-text">9</p>
-        <p class="stat-note">3 not yet assigned to staff</p>
+        <p class="stat-value heading red-text" id="statOpenCmp">9</p>
+        <p class="stat-note" id="statUnassignedCmp">3 not yet assigned to staff</p>
       </div>
       <div class="panel stat lift">
         <p class="label gray-text">PENDING LEAVES</p>
-        <p class="stat-value heading brand-text">4</p>
+        <p class="stat-value heading brand-text" id="statPendingLeaves">4</p>
         <p class="stat-note">Waiting for your decision</p>
       </div>
     </div>
@@ -112,18 +112,18 @@
 
         <ul class="category-list">
           <li>
-            <div class="d-flex justify-content-between"><span>Electrical</span><span>4</span></div>
-            <div class="progress"><div class="progress-bar bar-electrical"></div></div>
+            <div class="d-flex justify-content-between"><span>Electrical</span><span id="catCountElectrical">4</span></div>
+            <div class="progress"><div class="progress-bar bar-electrical" id="catBarElectrical"></div></div>
           </li>
           <li>
-            <div class="d-flex justify-content-between"><span>Wi-Fi</span><span>3</span></div>
-            <div class="progress"><div class="progress-bar bar-wifi"></div></div>
+            <div class="d-flex justify-content-between"><span>Wi-Fi</span><span id="catCountWifi">3</span></div>
+            <div class="progress"><div class="progress-bar bar-wifi" id="catBarWifi"></div></div>
           </li>
           <li>
-            <div class="d-flex justify-content-between"><span>Plumbing</span><span>2</span></div>
-            <div class="progress"><div class="progress-bar bar-plumbing"></div></div>
+            <div class="d-flex justify-content-between"><span>Plumbing</span><span id="catCountPlumbing">2</span></div>
+            <div class="progress"><div class="progress-bar bar-plumbing" id="catBarPlumbing"></div></div>
           </li>
-          <li class="d-flex justify-content-between"><span>Other</span><span>0</span></li>
+          <li class="d-flex justify-content-between"><span>Other</span><span id="catCountOther">0</span></li>
         </ul>
 
         <form id="assignForm" class="assign">
@@ -219,13 +219,40 @@
           if (typeof nestDB === "undefined") return;
           const block = profile.assigned_block || "Block B";
 
-          const [{ data: leaves }, { data: complaints }] = await Promise.all([
+          const [{ data: occ }, { data: leaves }, { data: complaints }] = await Promise.all([
+            nestDB.getBlockOccupancy(block),
             nestDB.getBlockLeaves(block, "pending"),
             nestDB.getBlockComplaints(block),
           ]);
 
+          if (occ) {
+            document.getElementById("statOccPct").textContent = `${Math.round(occ.occupancy_pct || 0)}%`;
+            document.getElementById("statOccNote").textContent = `${occ.occupied_beds || 0} of ${occ.total_beds || 0} beds filled`;
+          }
+
           if (Array.isArray(complaints)) {
+            const active = complaints.filter((c) => c.status !== "resolved");
             unassignedComplaints = complaints.filter((c) => c.status === "open" && !c.assigned_team_label);
+            document.getElementById("statOpenCmp").textContent = String(active.length);
+            document.getElementById("statUnassignedCmp").textContent = `${unassignedComplaints.length} not yet assigned to staff`;
+
+            const counts = { Electrical: 0, "Wi-Fi": 0, Plumbing: 0, Other: 0 };
+            active.forEach((c) => {
+              if (c.category in counts) counts[c.category]++;
+              else counts.Other++;
+            });
+            const maxCat = Math.max(1, counts.Electrical, counts["Wi-Fi"], counts.Plumbing);
+            document.getElementById("catCountElectrical").textContent = String(counts.Electrical);
+            document.getElementById("catBarElectrical").style.width = `${(counts.Electrical / maxCat) * 100}%`;
+            document.getElementById("catCountWifi").textContent = String(counts["Wi-Fi"]);
+            document.getElementById("catBarWifi").style.width = `${(counts["Wi-Fi"] / maxCat) * 100}%`;
+            document.getElementById("catCountPlumbing").textContent = String(counts.Plumbing);
+            document.getElementById("catBarPlumbing").style.width = `${(counts.Plumbing / maxCat) * 100}%`;
+            document.getElementById("catCountOther").textContent = String(counts.Other);
+          }
+
+          if (Array.isArray(leaves)) {
+            document.getElementById("statPendingLeaves").textContent = String(leaves.length);
           }
 
           if (Array.isArray(leaves) && leaves.length > 0) {

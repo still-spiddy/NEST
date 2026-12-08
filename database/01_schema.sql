@@ -488,7 +488,7 @@ BEGIN
   FROM public.profiles
   WHERE id = auth.uid();
 
-  IF v_caller_role NOT IN ('Security', 'Admin') THEN
+  IF v_caller_role IS NULL OR v_caller_role NOT IN ('Security', 'Admin') THEN
     RAISE EXCEPTION 'Only Security or Admin can scan gate outpasses.';
   END IF;
 
@@ -552,3 +552,7 @@ BEGIN
   RAISE EXCEPTION 'Unsupported action: %', p_action;
 END;
 $$;
+
+REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM anon;
+GRANT EXECUTE ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) TO authenticated;

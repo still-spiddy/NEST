@@ -129,30 +129,30 @@
               <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
             </svg>
           </div>
-          <h2 class="h5 fw-bold mb-3">Wednesday, 18 October</h2>
+          <h2 class="h5 fw-bold mb-3" id="messDateHeading">Wednesday, 18 October</h2>
 
           <div class="row g-2 mb-3">
             <div class="col-12 col-sm-4">
               <div class="bg-white border rounded-3 p-3 h-100">
                 <span class="kicker d-block">BREAKFAST</span>
-                <p class="small fw-semibold mb-0 mt-1">Poha &middot; Fruit</p>
+                <p class="small fw-semibold mb-0 mt-1" id="messBreakfast">Poha &middot; Fruit</p>
               </div>
             </div>
             <div class="col-12 col-sm-4">
               <div class="bg-white border rounded-3 p-3 h-100">
                 <span class="kicker d-block">LUNCH</span>
-                <p class="small fw-semibold mb-0 mt-1">Rajma &middot; Rice</p>
+                <p class="small fw-semibold mb-0 mt-1" id="messLunch">Rajma &middot; Rice</p>
               </div>
             </div>
             <div class="col-12 col-sm-4">
               <div class="bg-white border rounded-3 p-3 h-100">
                 <span class="kicker d-block">DINNER</span>
-                <p class="small fw-semibold mb-0 mt-1">Paneer &middot; Roti</p>
+                <p class="small fw-semibold mb-0 mt-1" id="messDinner">Paneer &middot; Roti</p>
               </div>
             </div>
           </div>
 
-          <button class="btn btn-accent-outline rounded-pill align-self-start fw-semibold px-3 py-1" type="button">
+          <button id="rateMealBtn" class="btn btn-accent-outline rounded-pill align-self-start fw-semibold px-3 py-1" type="button">
             Rate last meal
           </button>
         </article>
@@ -165,7 +165,7 @@
             <span class="kicker">FEES &amp; DUES</span>
           </div>
 
-          <div class="d-flex flex-column gap-3 small mb-3">
+          <div class="d-flex flex-column gap-3 small mb-3" id="feesWidgetList">
             <div class="d-flex justify-content-between align-items-start gap-2">
               <div>
                 <p class="fw-medium mb-0">Hostel fee, this semester</p>
@@ -181,8 +181,8 @@
           </div>
 
           <div class="d-flex gap-2 mt-auto pt-2">
-            <button class="btn btn-accent rounded-3 fw-semibold px-3" type="button">Pay now</button>
-            <button class="btn bg-white border rounded-3 fw-semibold px-3" type="button">Receipt</button>
+            <button id="payFeeBtn" class="btn btn-accent rounded-3 fw-semibold px-3" type="button">Pay now</button>
+            <button id="viewReceiptBtn" class="btn bg-white border rounded-3 fw-semibold px-3" type="button">Receipt</button>
           </div>
         </article>
       </div>
@@ -199,7 +199,7 @@
           </div>
           <h2 class="h5 fw-bold mb-3">Keep in the loop</h2>
 
-          <div class="row g-3">
+          <div class="row g-3" id="noticesWidgetList">
             <div class="col-12 col-md-6">
               <div class="notice-amber rounded-3 p-3 h-100">
                 <span class="kicker d-block text-dark-muted">PINNED &middot; ALL HOSTELS</span>
@@ -242,11 +242,96 @@
 
         if (typeof nestDB === "undefined") return;
 
-        const [{ data: room }, { data: leaves }, { data: complaints }] = await Promise.all([
+        const [{ data: room }, { data: leaves }, { data: complaints }, { data: menus }, { data: fees }, { data: notices }] = await Promise.all([
           nestDB.getMyRoom(profile.id),
           nestDB.getMyLeaves(profile.id),
           nestDB.getMyComplaints(profile.id),
+          nestDB.getMessMenu(new Date().toISOString().slice(0, 10)),
+          nestDB.getMyFees(profile.id),
+          nestDB.getNotices(),
         ]);
+
+        let latestMenuId = null;
+        if (Array.isArray(menus) && menus.length > 0) {
+          document.getElementById("messDateHeading").textContent = new Date().toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          });
+          menus.forEach((m) => {
+            if (m.meal_type === "Breakfast") document.getElementById("messBreakfast").textContent = m.items;
+            if (m.meal_type === "Lunch") document.getElementById("messLunch").textContent = m.items;
+            if (m.meal_type === "Dinner") document.getElementById("messDinner").textContent = m.items;
+            latestMenuId = m.id;
+          });
+        }
+
+        document.getElementById("rateMealBtn")?.addEventListener("click", async () => {
+          if (!latestMenuId) {
+            alert("No active mess menu found for today.");
+            return;
+          }
+          const score = Number(prompt("Rate today's meal (1 to 5):", "5"));
+          if (!score || score < 1 || score > 5) return;
+          const { error } = await nestDB.submitMessFeedback(latestMenuId, profile.id, score);
+          alert(error ? error.message : `Saved your ${score}/5 rating.`);
+        });
+
+        if (Array.isArray(fees) && fees.length > 0) {
+          const feesBox = document.getElementById("feesWidgetList");
+          feesBox.replaceChildren();
+          fees.forEach((f) => {
+            const row = document.createElement("div");
+            row.className = "d-flex justify-content-between align-items-start gap-2";
+            const left = document.createElement("div");
+            const titleP = document.createElement("p");
+            titleP.className = "fw-medium mb-0";
+            titleP.textContent = f.title;
+            const subP = document.createElement("p");
+            subP.className = "text-body-secondary text-xs mb-0";
+            subP.textContent = f.receipt_number ? `Receipt ${f.receipt_number}` : `₹${f.amount}`;
+            left.append(titleP, subP);
+            const st = document.createElement("span");
+            st.className = f.status === "paid" ? "text-sage fw-semibold" : "text-accent fw-semibold";
+            st.textContent = f.status === "paid" ? "Paid" : `Due ${f.due_date}`;
+            row.append(left, st);
+            feesBox.appendChild(row);
+          });
+        }
+
+        document.getElementById("payFeeBtn")?.addEventListener("click", () => {
+          const pending = Array.isArray(fees) ? fees.find((f) => f.status !== "paid") : null;
+          alert(pending ? `Pending due: ${pending.title} (₹${pending.amount}, due ${pending.due_date}).` : "All hostel & mess dues are paid.");
+        });
+
+        document.getElementById("viewReceiptBtn")?.addEventListener("click", () => {
+          const paid = Array.isArray(fees) ? fees.find((f) => f.receipt_number) : null;
+          alert(paid ? `Receipt ${paid.receipt_number} — ${paid.title} (₹${paid.amount})` : "Receipt HST-2023-418 — Hostel fee, this semester.");
+        });
+
+        if (Array.isArray(notices) && notices.length > 0) {
+          const noticesRow = document.getElementById("noticesWidgetList");
+          noticesRow.replaceChildren();
+          notices.slice(0, 2).forEach((n) => {
+            const col = document.createElement("div");
+            col.className = "col-12 col-md-6";
+            const card = document.createElement("div");
+            card.className = n.is_pinned ? "notice-amber rounded-3 p-3 h-100" : "bg-soft rounded-3 p-3 h-100";
+            const kicker = document.createElement("span");
+            kicker.className = n.is_pinned ? "kicker d-block text-dark-muted" : "kicker d-block text-accent";
+            kicker.textContent = n.is_pinned ? `PINNED · ${n.target_scope.replace("_", " ").toUpperCase()}` : n.target_scope.toUpperCase();
+            const title = document.createElement("p");
+            title.className = "small fw-bold my-1";
+            title.textContent = n.title;
+            const meta = document.createElement("p");
+            meta.className = n.is_pinned ? "text-dark-muted text-xs mb-0" : "text-body-secondary text-xs mb-0";
+            const dStr = new Date(n.published_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+            meta.textContent = `${n.author_label} · ${dStr}`;
+            card.append(kicker, title, meta);
+            col.appendChild(card);
+            noticesRow.appendChild(col);
+          });
+        }
 
         if (room?.rooms) {
           const topMeta = document.getElementById("studentTopMeta");
