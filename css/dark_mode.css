@@ -206,6 +206,16 @@ html[data-theme="dark"] .role-btn:hover {
   background-color: #342e28;
 }
 
+html[data-theme="dark"] #role-student:checked ~ .signin-card label[for="role-student"],
+html[data-theme="dark"] #role-warden:checked ~ .signin-card label[for="role-warden"],
+html[data-theme="dark"] #role-admin:checked ~ .signin-card label[for="role-admin"],
+html[data-theme="dark"] #role-security:checked ~ .signin-card label[for="role-security"],
+html[data-theme="dark"] #role-mess:checked ~ .signin-card label[for="role-mess"] {
+  background-color: var(--dm-text);
+  color: var(--dm-bg);
+  border-color: var(--dm-text);
+}
+
 html[data-theme="dark"] .btn-outline-nest,
 html[data-theme="dark"] .btn-nest-outline,
 html[data-theme="dark"] .btn--outline,
