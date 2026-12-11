@@ -10,7 +10,6 @@
   <script src="../script/theme.js"></script>
 </head>
 <body>
-  <!-- Top Navigation Bar -->
   <header class="bg-white border-bottom sticky-top">
     <div class="container py-2 py-md-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
       <div class="lh-sm">
@@ -43,9 +42,7 @@
     </div>
   </header>
 
-  <!-- Main Dashboard -->
   <main class="container py-4 pb-5" id="top">
-    <!-- Greeting Header -->
     <section class="d-flex flex-wrap justify-content-between align-items-md-end gap-3 mb-4">
       <div>
         <p class="kicker text-accent mb-1">STUDENT HOME</p>
@@ -55,9 +52,7 @@
       <span class="badge rounded-pill badge-green fw-semibold px-3 py-2">All systems current</span>
     </section>
 
-    <!-- Responsive Bootstrap 12-Column Grid -->
     <section class="row g-3">
-      <!-- Card 1: My Room -->
       <div class="col-12 col-md-6 col-lg-4">
         <article class="card h-100 p-3 p-sm-4" id="room">
           <div class="d-flex justify-content-between align-items-center mb-2">
@@ -80,7 +75,6 @@
         </article>
       </div>
 
-      <!-- Card 2: Leave & Outpass -->
       <div class="col-12 col-md-6 col-lg-4">
         <article class="card h-100 p-3 p-sm-4" id="leave">
           <div class="d-flex justify-content-between align-items-center mb-2">
@@ -97,7 +91,6 @@
         </article>
       </div>
 
-      <!-- Card 3: My Complaints -->
       <div class="col-12 col-lg-4">
         <article class="card h-100 p-3 p-sm-4" id="complaints">
           <div class="d-flex justify-content-between align-items-center mb-2">
@@ -123,7 +116,6 @@
         </article>
       </div>
 
-      <!-- Card 4: Mess Today -->
       <div class="col-12 col-lg-8">
         <article class="card card-warm h-100 p-3 p-sm-4" id="mess">
           <div class="d-flex justify-content-between align-items-center mb-2">
@@ -163,7 +155,6 @@
         </article>
       </div>
 
-      <!-- Card 5: Fees & Dues -->
       <div class="col-12 col-lg-4">
         <article class="card h-100 p-3 p-sm-4" id="fees">
           <div class="mb-2">
@@ -192,7 +183,6 @@
         </article>
       </div>
 
-      <!-- Card 6: Notices -->
       <div class="col-12">
         <article class="card p-3 p-sm-4" id="notices">
           <div class="d-flex justify-content-between align-items-center mb-2">
@@ -230,8 +220,7 @@
   <script src="../script/supabase.js"></script>
   <script src="../script/auth.js"></script>
   <script src="../script/db.js"></script>
-  <script>
-    let roomReasonText = "Matched 2nd-year preference and Block B availability.";
+  <script>    let roomReasonText = "Matched 2nd-year preference and Block B availability.";
     document.getElementById("whyRoomBtn")?.addEventListener("click", () => {
       alert(roomReasonText);
     });

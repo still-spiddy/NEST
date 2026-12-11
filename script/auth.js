@@ -9,30 +9,15 @@ const ROLE_DASHBOARDS = {
     Security: "gate_desk.html",
 };
 
-/**
- * Normalizes legacy role spellings to canonical role names.
- * @param {string} role
- * @returns {string}
- */
 function normalizeRole(role) {
     const trimmed = (role || "").trim();
     return trimmed === "MessComitee" ? "MessCommittee" : trimmed;
 }
 
-/**
- * Checks whether an email address belongs to the @iiitl.ac.in domain.
- * @param {string} email
- * @returns {boolean}
- */
 function isAllowedInstituteEmail(email) {
     return ALLOWED_EMAIL_REGEX.test((email || "").trim());
 }
 
-/**
- * Resolves a page filename inside /pages/ from either /pages/* or root.
- * @param {string} filename
- * @returns {string | null}
- */
 function getPageUrl(filename) {
     if (!filename) return null;
     const inPagesDir = /\/pages\//i.test(window.location.pathname);
@@ -40,14 +25,6 @@ function getPageUrl(filename) {
     return encodeURI(relativePath);
 }
 
-/**
- * Authenticates a user with Supabase and verifies their role in public.profiles.
- * Redirects to the corresponding role dashboard upon success.
- * @param {string} email
- * @param {string} password
- * @param {string} expectedRole
- * @returns {Promise<{ok: boolean, message?: string, profile?: object, pendingDashboard?: boolean}>}
- */
 async function loginUser(email, password, expectedRole) {
     if (typeof supabaseClient === "undefined") {
         return {
@@ -144,11 +121,6 @@ async function loginUser(email, password, expectedRole) {
     return { ok: true, profile: profile };
 }
 
-/**
- * Sends a password reset email for an @iiitl.ac.in account.
- * @param {string} email
- * @returns {Promise<{ok: boolean, message: string}>}
- */
 async function sendPasswordReset(email) {
     if (typeof supabaseClient === "undefined") {
         return {
@@ -179,9 +151,6 @@ async function sendPasswordReset(email) {
     };
 }
 
-/**
- * Signs out the current Supabase user and redirects to the sign-in page.
- */
 async function logoutUser() {
     try {
         if (typeof supabaseClient !== "undefined") {
@@ -192,11 +161,6 @@ async function logoutUser() {
     }
 }
 
-/**
- * Guards a role-specific dashboard page and wires sign-out behavior.
- * @param {string} expectedRole
- * @param {{logoutSelector?: string, onAuthorized?: (profile: object, user: object) => void}} [options]
- */
 async function protectDashboard(expectedRole, options = {}) {
     if (options.logoutSelector) {
         const logoutEl = document.querySelector(options.logoutSelector);
