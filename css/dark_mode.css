@@ -342,3 +342,14 @@ html[data-theme="dark"] .roles-kicker,
 html[data-theme="dark"] .roles-subtext {
   color: #ffffff !important;
 }
+
+html[data-theme="dark"] .btn-nest-white {
+  background-color: #ffffff;
+  color: #181615;
+}
+
+html[data-theme="dark"] .btn-nest-white:hover,
+html[data-theme="dark"] .btn-nest-white:focus-visible {
+  background-color: #f4efe8;
+  color: #181615;
+}
