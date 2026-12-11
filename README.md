@@ -1,17 +1,18 @@
 # NEST — IIIT Lucknow Hostel Management System
 
-**NEST** is a multi-role hostel operations web application built for **IIIT Lucknow** as a **1st-semester project by a team of 10 students** using HTML, CSS, Bootstrap 5, vanilla JavaScript, and Supabase. It connects students, wardens, hostel administrators, and gate security around one shared data layer.
+**NEST** is a multi-role hostel operations web application built for **IIIT Lucknow** as a **1st-semester project by a team of 10 students** using HTML5, CSS3, Bootstrap 5, vanilla JavaScript, and Supabase. It connects students, wardens, hostel administrators, and gate security around one shared data layer.
 
 ---
 
 ## Features
 
-- **Role-Based Authentication (`@iiitl.ac.in`)** — Supabase Auth login with profile verification, role-specific dashboard routing, password reset support, and route protection (`script/auth.js`).
-- **Student Workspace** — View room & roommate allotment, mess menu & meal ratings, fee receipts/dues, notices, complaint tracking with photo uploads and star ratings, and leave records with new leave applications.
-- **Warden Console** — Monitor block occupancy, approve or reject pending leave requests, view active complaints by category, assign unassigned complaints to maintenance teams, and publish block notices.
-- **Admin Room Allotment** — Filter rooms by block, floor, and status (`All`, `Allotted`, `Admin override`, `Vacant`) on an interactive room grid and lock/unlock allotment cycles.
-- **Main Gate Security Desk** — Log walk-in visitors, validate 10-digit phone numbers, track active visitors inside the hostel, mark exits, and review shift handover summaries.
-- **Interactive Dark Mode** — A **Dark / Light** toggle button in the top navigation bar of every page (`css/dark_mode.css` + `script/theme.js`), persisted in `localStorage` (`nest-theme`) with automatic system-preference fallback.
+- **Landing & Role Overview (`index.html`)** — Introduces NEST modules and role-specific workflows with direct entry to sign in.
+- **Role-Based Authentication (`@iiitl.ac.in`)** — Supabase Auth email/password login, password reset support, `public.profiles` role verification, role-based dashboard routing, and page-level route guards (`script/auth.js`, `script/sign_in.js`).
+- **Student Workspace** — View room & roommate allotment, daily mess menus & meal ratings, fee records/dues, notices, complaint tracking with private photo uploads (`complaint-photos` bucket) and resolution ratings (`pages/student_complaint.html`), and leave records with new leave requests (`pages/Leave_Record.html`).
+- **Warden Console (`pages/Warden Dashboard.html`)** — Monitor block occupancy, approve or reject pending leave requests, review complaints by category, assign unassigned complaints to maintenance staff, and publish block notices.
+- **Admin Room Allotment (`pages/admin room allotment.html`)** — Browse rooms on an interactive grid filtered by block, floor, and status (`All`, `Allotted`, `Admin override`, `Vacant`) and lock/unlock allotment cycles.
+- **Main Gate Security Desk (`pages/gate_desk.html`)** — Log walk-in visitors, validate 10-digit phone numbers, track active visitors on campus, mark exits, verify outpasses, and record shift handovers.
+- **Light & Dark Mode** — Global **Dark / Light** toggle in the header across all pages (`css/dark_mode.css` + `script/theme.js`), persisted in `localStorage` (`nest-theme`) with system preference fallback.
 
 ---
 
@@ -19,7 +20,7 @@
 
 - **Frontend:** HTML5, CSS3, [Bootstrap 5.3.3](https://getbootstrap.com/), Bootstrap Icons, Iconify
 - **Scripting:** Vanilla JavaScript (ES6+)
-- **Backend & Database:** [Supabase](https://supabase.com/) (Authentication, PostgreSQL with Row-Level Security, Storage)
+- **Backend & Database:** [Supabase](https://supabase.com/) (Authentication, PostgreSQL with Row-Level Security & RPC functions, Storage)
 
 ---
 
@@ -27,10 +28,13 @@
 
 ```text
 NEST/
-├── index.html                      # Landing page (root entrypoint)
+├── index.html                          # Landing page (root entrypoint)
+├── README.md                           # Project documentation
+├── assets/
+│   └── logo.png                        # Brand mark
 ├── css/
 │   ├── admin room allotment.css
-│   ├── dark_mode.css
+│   ├── dark_mode.css                   # Global dark theme & toggle styles
 │   ├── gate_desk.css
 │   ├── landing.css
 │   ├── Leave_Record.css
@@ -39,38 +43,37 @@ NEST/
 │   ├── Student_dashboard.css
 │   └── Warden_Dashboard.css
 ├── database/
-│   ├── 01_schema.sql
-│   ├── 02_rls_and_storage.sql
-│   └── 03_seed.sql
+│   ├── 01_schema.sql                   # Tables, triggers & outpass RPC
+│   ├── 02_rls_and_storage.sql          # Row-Level Security & storage policies
+│   └── 03_seed.sql                     # Sample rooms, menus, notices & logs
 ├── pages/
-│   ├── sign _in_ page.html         # Role-based sign-in & module preview
-│   ├── Student_dashboard.html      # Student home dashboard
-│   ├── student_complaint.html      # Raise, filter, track & rate complaints
-│   ├── Leave_Record.html           # Leave record & apply-leave modal
-│   ├── Warden Dashboard.html       # Warden block overview & approvals
-│   ├── admin room allotment.html   # Admin room grid & cycle locking
-│   └── gate_desk.html              # Security visitor log & handover desk
+│   ├── sign _in_ page.html             # Role-based sign-in & module preview
+│   ├── Student_dashboard.html          # Student home dashboard
+│   ├── student_complaint.html          # Raise, filter, track & rate complaints
+│   ├── Leave_Record.html               # Leave history & apply-leave modal
+│   ├── Warden Dashboard.html           # Warden block overview & approvals
+│   ├── admin room allotment.html       # Admin room grid & cycle locking
+│   └── gate_desk.html                  # Security visitor log & handover desk
 └── script/
-    ├── auth.js                     # Auth helpers, role redirects & route guards
-    ├── db.js                       # Supabase queries & RPC helpers (nestDB)
-    ├── Leave_Record.js
-    ├── sign_in.js                  # Sign-in form & password reset handlers
-    ├── supabase.js                 # Supabase client initialization
-    └── theme.js                    # Global light/dark theme toggle
+    ├── auth.js                         # Auth helpers, role redirects & route guards
+    ├── db.js                           # Supabase query & RPC helpers (nestDB)
+    ├── Leave_Record.js                 # Leave page interactions
+    ├── sign_in.js                      # Sign-in form & password reset handlers
+    ├── supabase.js                     # Supabase client initialization
+    └── theme.js                        # Global light/dark theme toggle
 ```
 
 ---
 
-
 ## Supported Roles
 
-| Role | Dashboard Page |
-| :--- | :--- |
-| `Student` | `pages/Student_dashboard.html` |
-| `Warden` | `pages/Warden Dashboard.html` |
-| `Admin` | `pages/admin room allotment.html` |
-| `Security` | `pages/gate_desk.html` |
-| `MessCommittee` | Planned (`script/auth.js` recognizes the role) |
+| Role | Dashboard Route | Status |
+| :--- | :--- | :--- |
+| `Student` | `pages/Student_dashboard.html` | Active |
+| `Warden` | `pages/Warden Dashboard.html` | Active |
+| `Admin` | `pages/admin room allotment.html` | Active |
+| `Security` | `pages/gate_desk.html` | Active |
+| `MessCommittee` | — | Recognized in `public.profiles` & `script/auth.js` (dashboard planned) |
 
 ---
 
