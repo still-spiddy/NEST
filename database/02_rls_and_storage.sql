@@ -1,13 +1,7 @@
--- ============================================================================
--- NEST Row Level Security (RLS) Policies & Storage Setup (Idempotent)
--- ============================================================================
-
--- Grant schema, table, and sequence privileges to authenticated users (RLS enforces per-row access)
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 
--- Allow both legacy 'MessComitee' and corrected 'MessCommittee' spellings
 ALTER TABLE public.profiles
   DROP CONSTRAINT IF EXISTS profiles_role_check;
 
@@ -15,7 +9,6 @@ ALTER TABLE public.profiles
   ADD CONSTRAINT profiles_role_check
   CHECK (role IN ('Student', 'Warden', 'Admin', 'Security', 'MessComitee', 'MessCommittee'));
 
--- Non-recursive role/block/roommate helpers (prevents RLS recursion)
 CREATE OR REPLACE FUNCTION public.get_my_role()
 RETURNS TEXT
 LANGUAGE sql
@@ -73,7 +66,6 @@ AS $$
   );
 $$;
 
--- Prevent non-Admins from escalating their own role or assigned_block
 CREATE OR REPLACE FUNCTION public.protect_profile_role_fields()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -95,7 +87,6 @@ CREATE TRIGGER trg_protect_profile_role
   BEFORE UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.protect_profile_role_fields();
 
--- Prevent students from modifying non-rating fields on resolved complaints
 CREATE OR REPLACE FUNCTION public.protect_student_complaint_fields()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -128,7 +119,6 @@ CREATE TRIGGER trg_protect_student_complaint
   BEFORE UPDATE ON public.complaints
   FOR EACH ROW EXECUTE FUNCTION public.protect_student_complaint_fields();
 
--- Enable RLS on all tables
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.rooms ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.allotment_cycles ENABLE ROW LEVEL SECURITY;
@@ -145,7 +135,6 @@ ALTER TABLE public.mess_rebates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.fee_records ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.notices ENABLE ROW LEVEL SECURITY;
 
--- PROFILES
 DROP POLICY IF EXISTS "profiles_select" ON public.profiles;
 CREATE POLICY "profiles_select" ON public.profiles FOR SELECT TO authenticated
 USING (
@@ -160,7 +149,6 @@ CREATE POLICY "profiles_update_self_or_admin" ON public.profiles FOR UPDATE TO a
 USING (id = auth.uid() OR public.get_my_role() = 'Admin')
 WITH CHECK (id = auth.uid() OR public.get_my_role() = 'Admin');
 
--- ROOMS & ALLOTMENT CYCLES
 DROP POLICY IF EXISTS "rooms_select_all" ON public.rooms;
 CREATE POLICY "rooms_select_all" ON public.rooms FOR SELECT TO authenticated USING (true);
 
@@ -177,7 +165,6 @@ CREATE POLICY "cycles_admin_write" ON public.allotment_cycles FOR ALL TO authent
 USING (public.get_my_role() = 'Admin')
 WITH CHECK (public.get_my_role() = 'Admin');
 
--- ROOM PREFERENCES
 DROP POLICY IF EXISTS "prefs_select" ON public.room_preferences;
 CREATE POLICY "prefs_select" ON public.room_preferences FOR SELECT TO authenticated
 USING (student_id = auth.uid() OR public.get_my_role() IN ('Admin', 'Warden'));
@@ -191,7 +178,6 @@ CREATE POLICY "prefs_student_update" ON public.room_preferences FOR UPDATE TO au
 USING (student_id = auth.uid() OR public.get_my_role() = 'Admin')
 WITH CHECK (student_id = auth.uid() OR public.get_my_role() = 'Admin');
 
--- ROOM ALLOTMENTS (non-recursive via SECURITY DEFINER helper)
 DROP POLICY IF EXISTS "allotments_select" ON public.room_allotments;
 CREATE POLICY "allotments_select" ON public.room_allotments FOR SELECT TO authenticated
 USING (
@@ -205,7 +191,6 @@ CREATE POLICY "allotments_admin_write" ON public.room_allotments FOR ALL TO auth
 USING (public.get_my_role() = 'Admin')
 WITH CHECK (public.get_my_role() = 'Admin');
 
--- COMPLAINTS & UPDATES
 DROP POLICY IF EXISTS "complaints_select" ON public.complaints;
 CREATE POLICY "complaints_select" ON public.complaints FOR SELECT TO authenticated
 USING (
@@ -249,7 +234,6 @@ WITH CHECK (
   )
 );
 
--- LEAVES & OUTPASSES
 DROP POLICY IF EXISTS "leaves_select" ON public.leaves;
 CREATE POLICY "leaves_select" ON public.leaves FOR SELECT TO authenticated
 USING (
@@ -273,7 +257,6 @@ WITH CHECK (
   OR (student_id = auth.uid() AND status = 'cancelled')
 );
 
--- VISITOR LOGS & HANDOVERS
 DROP POLICY IF EXISTS "visitors_staff_all" ON public.visitor_logs;
 CREATE POLICY "visitors_staff_all" ON public.visitor_logs FOR ALL TO authenticated
 USING (public.get_my_role() IN ('Security', 'Warden', 'Admin'))
@@ -288,7 +271,6 @@ CREATE POLICY "handovers_staff_all" ON public.gate_handovers FOR ALL TO authenti
 USING (public.get_my_role() IN ('Security', 'Warden', 'Admin'))
 WITH CHECK (public.get_my_role() IN ('Security', 'Warden', 'Admin'));
 
--- MESS MENUS, FEEDBACK, REBATES
 DROP POLICY IF EXISTS "mess_menus_select_all" ON public.mess_menus;
 CREATE POLICY "mess_menus_select_all" ON public.mess_menus FOR SELECT TO authenticated USING (true);
 
@@ -323,7 +305,6 @@ CREATE POLICY "mess_rebates_committee_update" ON public.mess_rebates FOR UPDATE 
 USING (public.get_my_role() IN ('MessComitee', 'MessCommittee', 'Admin'))
 WITH CHECK (public.get_my_role() IN ('MessComitee', 'MessCommittee', 'Admin'));
 
--- FEE RECORDS
 DROP POLICY IF EXISTS "fees_select" ON public.fee_records;
 CREATE POLICY "fees_select" ON public.fee_records FOR SELECT TO authenticated
 USING (student_id = auth.uid() OR public.get_my_role() IN ('Admin', 'Warden'));
@@ -333,7 +314,6 @@ CREATE POLICY "fees_admin_write" ON public.fee_records FOR ALL TO authenticated
 USING (public.get_my_role() = 'Admin')
 WITH CHECK (public.get_my_role() = 'Admin');
 
--- NOTICES
 DROP POLICY IF EXISTS "notices_select" ON public.notices;
 CREATE POLICY "notices_select" ON public.notices FOR SELECT TO authenticated
 USING (
@@ -347,7 +327,6 @@ CREATE POLICY "notices_staff_write" ON public.notices FOR ALL TO authenticated
 USING (public.get_my_role() IN ('Warden', 'Admin', 'MessComitee', 'MessCommittee'))
 WITH CHECK (public.get_my_role() IN ('Warden', 'Admin', 'MessComitee', 'MessCommittee'));
 
--- SUPABASE STORAGE: Complaint Photos Bucket
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('complaint-photos', 'complaint-photos', false)
 ON CONFLICT (id) DO NOTHING;
@@ -369,7 +348,6 @@ USING (
   )
 );
 
--- Restrict QR outpass scan RPC execution strictly to authenticated users
 REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) FROM anon;
 GRANT EXECUTE ON FUNCTION public.verify_and_scan_outpass(UUID, TEXT) TO authenticated;

@@ -4,11 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEST Main Gate Desk</title>
-  <!-- Linking external CSS file -->
   <link rel="stylesheet" href="../css/gate_desk.css">
 </head>
 <body>
-  <!-- Top Navigation Bar -->
   <header class="navbar">
     <div class="brand">
       <div class="logo-box">N</div>
@@ -20,16 +18,13 @@
     <button type="button" id="logoutBtn" class="btn-outline">Sign out / Switch role</button>
   </header>
 
-  <!-- Main Page Container -->
   <main class="container">
-    <!-- Hero Heading -->
     <section class="hero">
       <p class="tag">SECURITY CONSOLE EVENING SHIFT</p>
       <h2>Keep the gate moving, keep the record clear.</h2>
       <p class="subtitle">A focused desk for logging visitors, seeing who is inside, and handing a clean record to the next shift.</p>
     </section>
 
-    <!-- Walk-in Entry Form Card -->
     <section class="card">
       <p class="tag">WALK-IN ENTRY</p>
       <h3>Add a visitor</h3>
@@ -46,7 +41,6 @@
           <input type="text" id="visiting-student" placeholder="Name or roll number" required>
         </div>
 
-        <!-- Two-column row for Relation and Phone -->
         <div class="form-row">
           <div class="form-group">
             <label for="relation">Relation</label>
@@ -73,7 +67,6 @@
       </div>
     </section>
 
-    <!-- Live Snapshot Card -->
     <section class="card">
       <div class="card-header">
         <div>
@@ -83,7 +76,6 @@
         <button class="btn-outline">View today's register</button>
       </div>
 
-      <!-- 3 Stats Boxes -->
       <div class="stats-grid">
         <div class="stat-box">
           <span class="stat-number" id="insideCountStat">3</span>
@@ -99,7 +91,6 @@
         </div>
       </div>
 
-      <!-- Active Visitors Table -->
       <h4 id="insideHeading">Inside the hostel 3</h4>
       <div class="table-responsive">
         <table class="visitor-table">
@@ -142,7 +133,6 @@
         </table>
       </div>
 
-      <!-- Footer Handover Bar -->
       <div class="handover-bar">
         <p><strong>Shift handover is ready when you are.</strong><br>
         <span class="small-text" id="handoverSummary">3 visitors still inside · no unlogged entries</span></p>
@@ -155,8 +145,7 @@
   <script src="../script/supabase.js"></script>
   <script src="../script/auth.js"></script>
   <script src="../script/db.js"></script>
-  <script>
-    (function () {
+  <script>    (function () {
       let currentUserId = null;
       const tbody = document.getElementById("visitorTableBody");
       const insideStat = document.getElementById("insideCountStat");

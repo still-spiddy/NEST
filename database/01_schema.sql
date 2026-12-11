@@ -1,9 +1,3 @@
--- ============================================================================
--- NEST Hostel Management System - Complete PostgreSQL / Supabase Schema
--- Covers all 8 modules + existing script/auth.js public.profiles integration
--- ============================================================================
-
--- 1. Helper trigger function to auto-maintain updated_at
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -14,7 +8,6 @@ BEGIN
 END;
 $$;
 
--- 2. PROFILES (Users & 5 Roles - matches script/auth.js)
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email TEXT NOT NULL UNIQUE CHECK (email ~* '^[^@\s]+@iiitl\.ac\.in$'),
@@ -40,7 +33,6 @@ CREATE TRIGGER trg_profiles_updated_at
   BEFORE UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- Automatically create a profiles row when a user is created in Supabase Auth
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -81,7 +73,6 @@ CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
--- 3. ROOMS & ROOM ALLOTMENT
 CREATE TABLE IF NOT EXISTS public.rooms (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   room_code TEXT NOT NULL UNIQUE,
@@ -177,7 +168,6 @@ CREATE TRIGGER trg_room_allotments_updated_at
   BEFORE UPDATE ON public.room_allotments
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- 4. COMPLAINTS & TIMELINE UPDATES
 CREATE TABLE IF NOT EXISTS public.complaints (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   ticket_code TEXT NOT NULL UNIQUE
@@ -217,7 +207,6 @@ CREATE TABLE IF NOT EXISTS public.complaint_updates (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 5. LEAVE & QR OUTPASSES
 CREATE SEQUENCE IF NOT EXISTS public.leave_code_seq START 2842;
 
 CREATE TABLE IF NOT EXISTS public.leaves (
@@ -274,7 +263,6 @@ CREATE TRIGGER trg_leaves_updated_at
   BEFORE UPDATE ON public.leaves
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- 6. VISITOR LOGS & SHIFT HANDOVERS
 CREATE TABLE IF NOT EXISTS public.visitor_logs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   visitor_name TEXT NOT NULL,
@@ -316,7 +304,6 @@ CREATE TABLE IF NOT EXISTS public.gate_handovers (
   handed_over_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 7. MESS MENUS, FEEDBACK & REBATES
 CREATE TABLE IF NOT EXISTS public.mess_menus (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   menu_date DATE NOT NULL,
@@ -367,7 +354,6 @@ CREATE TRIGGER trg_mess_rebates_updated_at
   BEFORE UPDATE ON public.mess_rebates
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- 8. FEES & RECEIPTS
 CREATE TABLE IF NOT EXISTS public.fee_records (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -392,7 +378,6 @@ CREATE TRIGGER trg_fee_records_updated_at
   BEFORE UPDATE ON public.fee_records
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- 9. NOTICES
 CREATE TABLE IF NOT EXISTS public.notices (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL,
@@ -414,7 +399,6 @@ CREATE TRIGGER trg_notices_updated_at
   BEFORE UPDATE ON public.notices
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- 10. INDEXES FOR FAST QUERIES
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
 CREATE INDEX IF NOT EXISTS idx_rooms_block_floor ON public.rooms(block, floor);
 CREATE INDEX IF NOT EXISTS idx_room_allotments_room ON public.room_allotments(room_id);
@@ -428,7 +412,6 @@ CREATE INDEX IF NOT EXISTS idx_mess_menus_date ON public.mess_menus(menu_date);
 CREATE INDEX IF NOT EXISTS idx_fee_records_student_status ON public.fee_records(student_id, status);
 CREATE INDEX IF NOT EXISTS idx_notices_scope_pinned ON public.notices(target_scope, is_pinned, published_at DESC);
 
--- 11. REPORTING VIEWS & QR GATE VERIFICATION RPC
 CREATE OR REPLACE VIEW public.v_block_occupancy
 WITH (security_invoker = true) AS
 SELECT
@@ -469,10 +452,9 @@ FROM public.visitor_logs
 WHERE exit_time IS NULL
 ORDER BY entry_time DESC;
 
--- Gate QR scan RPC for Security / Admin
 CREATE OR REPLACE FUNCTION public.verify_and_scan_outpass(
   p_qr_token UUID,
-  p_action TEXT -- 'check_out' or 'check_in'
+  p_action TEXT
 )
 RETURNS JSONB
 LANGUAGE plpgsql

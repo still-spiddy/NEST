@@ -1,17 +1,3 @@
--- ============================================================================
--- NEST Sample Seed Data (matches the 7 UI prototypes)
--- Safe to re-run; user-linked rows populate automatically once Auth users exist
--- ============================================================================
-
--- Optional: After creating users in Supabase Auth -> Users, update their roles:
--- UPDATE public.profiles SET full_name = 'Aarav Sharma', role = 'Student', assigned_block = 'Block B', department = 'CSE', year_of_study = 2, emergency_contact_name = 'Rakesh Sharma', emergency_contact_phone = '+91 80080 80080' WHERE email = 'aarav.sharma@iiitl.ac.in';
--- UPDATE public.profiles SET full_name = 'Rohan Verma', role = 'Student', assigned_block = 'Block B', department = 'CSE', year_of_study = 2 WHERE email = 'rohan.verma@iiitl.ac.in';
--- UPDATE public.profiles SET full_name = 'Dr. Anil Singh', role = 'Warden', assigned_block = 'Block B' WHERE email = 'anil.singh@iiitl.ac.in';
--- UPDATE public.profiles SET full_name = 'Hostel Admin', role = 'Admin' WHERE email = 'admin@iiitl.ac.in';
--- UPDATE public.profiles SET full_name = 'Main Gate Security', role = 'Security' WHERE email = 'security@iiitl.ac.in';
--- UPDATE public.profiles SET full_name = 'Mess Committee', role = 'MessComitee' WHERE email = 'mess@iiitl.ac.in';
-
--- 1. Seed Block B & Block A rooms
 INSERT INTO public.rooms (room_code, hostel_name, block, floor, capacity, status) VALUES
   ('B-102', 'Block B Hostel', 'Block B', 1, 2, 'allotted'),
   ('B-201', 'Block B Hostel', 'Block B', 2, 2, 'allotted'),
@@ -35,19 +21,16 @@ INSERT INTO public.rooms (room_code, hostel_name, block, floor, capacity, status
   ('A-301', 'Block A Hostel', 'Block A', 3, 2, 'vacant')
 ON CONFLICT (room_code) DO NOTHING;
 
--- 2. Seed allotment cycle
 INSERT INTO public.allotment_cycles (semester, hostel_name, status)
 VALUES ('2023-24', 'Block B Hostel', 'draft')
 ON CONFLICT (semester) DO NOTHING;
 
--- 3. Seed today's mess menu
 INSERT INTO public.mess_menus (menu_date, meal_type, items, serving_time) VALUES
   (CURRENT_DATE, 'Breakfast', 'Poha · Fruit', '8:00 AM'),
   (CURRENT_DATE, 'Lunch', 'Rajma · Rice', '12:45 PM'),
   (CURRENT_DATE, 'Dinner', 'Paneer masala · Dal tadka · Roti', '7:30 PM')
 ON CONFLICT (menu_date, meal_type) DO NOTHING;
 
--- 4. Seed notices (skip if already seeded)
 INSERT INTO public.notices (title, body, target_scope, category, is_pinned, author_label)
 SELECT v.title, v.body, v.target_scope, v.category, v.is_pinned, v.author_label
 FROM (VALUES
@@ -57,7 +40,6 @@ FROM (VALUES
 ) AS v(title, body, target_scope, category, is_pinned, author_label)
 WHERE NOT EXISTS (SELECT 1 FROM public.notices n WHERE n.title = v.title);
 
--- 5. Seed visitor logs (works even before Auth users are created)
 INSERT INTO public.visitor_logs (visitor_name, visiting_student_label, relation, phone, shift_name)
 SELECT v.visitor_name, v.visiting_student_label, v.relation, v.phone, 'Evening'
 FROM (VALUES
@@ -67,7 +49,6 @@ FROM (VALUES
 ) AS v(visitor_name, visiting_student_label, relation, phone)
 WHERE NOT EXISTS (SELECT 1 FROM public.visitor_logs vl WHERE vl.phone = v.phone AND vl.exit_time IS NULL);
 
--- 6. Conditionally seed user-linked records (Aarav, Rohan, Warden) if Auth profiles exist
 DO $$
 DECLARE
   v_aarav_id UUID;
@@ -88,7 +69,6 @@ BEGIN
     RETURN;
   END IF;
 
-  -- Allot B-214 to Aarav (bed 1) and Rohan (bed 2, if created)
   IF v_cycle_id IS NOT NULL AND v_room_b214_id IS NOT NULL THEN
     INSERT INTO public.room_allotments (cycle_id, room_id, student_id, bed_number, allotment_type, status, allotment_reason)
     VALUES (
@@ -107,7 +87,6 @@ BEGIN
     END IF;
   END IF;
 
-  -- Complaints for Aarav
   IF NOT EXISTS (SELECT 1 FROM public.complaints WHERE student_id = v_aarav_id) THEN
     INSERT INTO public.complaints (student_id, block, location, category, title, description, status, assigned_team_label, resolution_summary, resolved_at)
     VALUES
@@ -129,7 +108,6 @@ BEGIN
     END IF;
   END IF;
 
-  -- Approved Home Visit leave for Aarav
   IF NOT EXISTS (SELECT 1 FROM public.leaves WHERE leave_code = 'NEST-LV-2841') THEN
     INSERT INTO public.leaves (
       leave_code, student_id, block, leave_type, reason, destination,
@@ -145,7 +123,6 @@ BEGIN
     );
   END IF;
 
-  -- Fee records for Aarav
   IF NOT EXISTS (SELECT 1 FROM public.fee_records WHERE receipt_number = 'HST-2023-418') THEN
     INSERT INTO public.fee_records (student_id, fee_type, title, period_label, amount, due_date, status, receipt_number, payment_method, paid_at)
     VALUES

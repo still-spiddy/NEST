@@ -1,8 +1,4 @@
-/**
- * NEST Database Helper (uses global supabaseClient from script/supabase.js)
- */
 const nestDB = {
-  // --- Rooms & Allotment ---
   async getRoomGrid(block = null) {
     let query = supabaseClient
       .from("rooms")
@@ -52,7 +48,6 @@ const nestDB = {
     return query;
   },
 
-  // --- Complaints ---
   async getMyComplaints(studentId) {
     return supabaseClient
       .from("complaints")
@@ -106,7 +101,6 @@ const nestDB = {
       .single();
   },
 
-  // --- Leaves & Gate QR Verification ---
   async getMyLeaves(studentId) {
     return supabaseClient
       .from("leaves")
@@ -141,11 +135,10 @@ const nestDB = {
   async scanOutpassQR(qrToken, action) {
     return supabaseClient.rpc("verify_and_scan_outpass", {
       p_qr_token: qrToken,
-      p_action: action, // "check_out" or "check_in"
+      p_action: action,
     });
   },
 
-  // --- Visitor Log ---
   async getActiveVisitors() {
     return supabaseClient
       .from("visitor_logs")
@@ -176,7 +169,6 @@ const nestDB = {
       .single();
   },
 
-  // --- Mess, Fees, Notices ---
   async getMessMenu(dateISO) {
     return supabaseClient.from("mess_menus").select("*").eq("menu_date", dateISO);
   },
