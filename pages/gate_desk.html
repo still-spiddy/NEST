@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEST Main Gate Desk</title>
   <link rel="stylesheet" href="../css/gate_desk.css">
+  <link rel="stylesheet" href="../css/dark_mode.css">
+  <script src="../script/theme.js"></script>
 </head>
 <body>
   <header class="navbar">
@@ -15,7 +17,10 @@
         <p class="brand-subtitle">IIIT LUCKNOW MAIN GATE DESK</p>
       </div>
     </div>
-    <button type="button" id="logoutBtn" class="btn-outline">Sign out / Switch role</button>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode"></button>
+      <button type="button" id="logoutBtn" class="btn-outline">Sign out / Switch role</button>
+    </div>
   </header>
 
   <main class="container">

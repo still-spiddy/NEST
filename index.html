@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEST — IIIT Lucknow Hostel Management System</title>
 
-  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,14 +24,16 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
   />
 
-  <link rel="stylesheet" href="../css/landing.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/dark_mode.css" />
+  <script src="script/theme.js"></script>
 </head>
 <body>
 
   <header class="nest-navbar sticky-top">
     <nav class="navbar navbar-expand-lg py-3">
       <div class="container">
-        <a class="navbar-brand d-flex flex-column lh-1" href="landing.html">
+        <a class="navbar-brand d-flex flex-column lh-1" href="index.html">
           <span class="brand-title">NEST</span>
           <span class="brand-subtitle">IIIT LUCKNOW HOSTEL MANAGEMENT SYSTEM</span>
         </a>
@@ -62,9 +63,9 @@
             </li>
           </ul>
 
-          <div class="d-flex gap-2">
-
-            <a href="sign _in_ page.html" class="btn btn-nest-primary px-4 py-2">Sign in</a>
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode"></button>
+            <a href="pages/sign%20_in_%20page.html" class="btn btn-nest-primary px-4 py-2">Sign in</a>
           </div>
         </div>
       </div>
@@ -89,10 +90,8 @@
             without chasing messages.
           </p>
 
-        
           <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-            
-            <a href="sign _in_ page.html" class="btn btn-nest-primary btn-lg px-4 py-3" >
+            <a href="pages/sign%20_in_%20page.html" class="btn btn-nest-primary btn-lg px-4 py-3">
               Sign in to NEST <i class="bi bi-arrow-right ms-2"></i>
             </a>
             <a href="#daily-life" class="btn btn-nest-outline btn-lg px-4 py-3">
@@ -100,14 +99,12 @@
             </a>
           </div>
 
-         
           <div class="d-flex flex-wrap align-items-center gap-4 hero-meta">
             <span><i class="bi bi-check-circle me-1"></i> Built for IIIT Lucknow</span>
             <span><i class="bi bi-check-circle me-1"></i> One login, clear handoffs</span>
           </div>
         </div>
 
-   
         <div class="col-lg-6">
           <div class="preview-outer-card p-3 p-md-4">
             <div class="preview-inner-card p-4">
@@ -118,7 +115,6 @@
 
               <h2 class="preview-title mb-4">A calmer check-in for everyone.</h2>
 
-           
               <div class="row g-3 mb-4">
                 <div class="col-4">
                   <div class="stat-box p-3">
@@ -140,9 +136,8 @@
                 </div>
               </div>
 
-              
               <div class="d-flex flex-column gap-3">
-                <a href="sign _in_ page.html" class="feed-item d-flex align-items-center justify-content-between p-3 text-decoration-none">
+                <a href="pages/sign%20_in_%20page.html" class="feed-item d-flex align-items-center justify-content-between p-3 text-decoration-none">
                   <div class="d-flex align-items-center gap-3">
                     <div class="feed-icon feed-icon-amber">
                       <i class="bi bi-cup-hot"></i>
@@ -155,7 +150,7 @@
                   <i class="bi bi-arrow-right feed-arrow"></i>
                 </a>
 
-                <a href="sign _in_ page.html" class="feed-item d-flex align-items-center justify-content-between p-3 text-decoration-none">
+                <a href="pages/sign%20_in_%20page.html" class="feed-item d-flex align-items-center justify-content-between p-3 text-decoration-none">
                   <div class="d-flex align-items-center gap-3">
                     <div class="feed-icon feed-icon-sand">
                       <i class="bi bi-bell"></i>
@@ -178,7 +173,6 @@
   <section id="daily-life" class="daily-life-section py-5">
     <div class="container py-lg-4">
       <div class="row g-5 align-items-start">
-     
         <div class="col-lg-5">
           <p class="section-kicker mb-2">LESS FOLLOW-UP. MORE CLARITY.</p>
           <h2 class="section-heading mb-3">
@@ -190,7 +184,6 @@
           </p>
         </div>
 
-      
         <div class="col-lg-7">
           <div class="row g-4">
             <div class="col-md-6">
@@ -242,7 +235,6 @@
     </div>
   </section>
 
- 
   <section id="in-one-place" class="modules-section py-5">
     <div class="container py-lg-4">
       <div class="row align-items-end mb-5 g-3">
@@ -258,7 +250,6 @@
         </div>
       </div>
 
-    
       <div class="row g-4">
         <div class="col-sm-6 col-lg-3">
           <div class="module-card p-4 h-100">
@@ -404,11 +395,10 @@
         </div>
 
         <div class="d-flex flex-wrap gap-3">
-
-          <a href="sign _in_ page.html" class="btn btn-nest-ghost-light btn-lg px-4 py-3">
+          <a href="pages/sign%20_in_%20page.html" class="btn btn-nest-ghost-light btn-lg px-4 py-3">
             Explore roles
           </a>
-          <a href="sign _in_ page.html" class="btn btn-nest-white btn-lg px-4 py-3">
+          <a href="pages/sign%20_in_%20page.html" class="btn btn-nest-white btn-lg px-4 py-3">
             Sign in to NEST
           </a>
         </div>
